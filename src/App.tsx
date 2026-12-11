@@ -95,11 +95,11 @@ export default function App() {
         <div className="hero-bg" aria-hidden="true" />
         <div className="hero-scrim" aria-hidden="true" />
         <div className="hero-content">
-          <span className="hero-eyebrow"><span className="pulse-dot" /> New drop — MMYXII Mesh Jersey &amp; ZEAL Collab</span>
+          <span className="hero-eyebrow"><span className="pulse-dot" /> New drop — FYS Socks &amp; Arm-cut Sleeveless</span>
           <p className="hero-tag">Activewear for an Active Lifestyle — FIND YOUR STRENGTH</p>
           <h1>FIND<br />YOUR<br /><span className="outline">STR</span><span className="red">ENGTH</span></h1>
           <p className="hero-sub">
-            <b>GAINSVILLE®</b> builds heavyweight tees, washed tanks, barrel joggers and caps for people who train — and for everyone who lives like they do. <b>From the gym to the streets. EST. 2022.</b>
+            <b>GAINSVILLE®</b> builds heavyweight tees, washed tanks, barrel joggers, caps and socks for people who train — and for everyone who lives like they do. <b>From the gym to the streets. EST. 2022.</b>
           </p>
           <div className="hero-ctas">
             <a className="btn btn-primary" href="#shop">
@@ -112,7 +112,7 @@ export default function App() {
             </a>
           </div>
           <div className="hero-meta" aria-hidden="true">
-            <div><div className="num">14<em>+</em></div><div className="lbl">Styles &amp; Colourways</div></div>
+            <div><div className="num">{PRODUCTS.length}</div><div className="lbl">Styles in the Line-Up</div></div>
             <div><div className="num">EST<em>2022</em></div><div className="lbl">Lagos, Nigeria</div></div>
             <div><div className="num"><em>100</em>%</div><div className="lbl">Own Brand</div></div>
           </div>
@@ -248,6 +248,7 @@ export default function App() {
                 <li><a href="#shop">Tees</a></li>
                 <li><a href="#shop">Tanks</a></li>
                 <li><a href="#shop">Bottoms</a></li>
+                <li><a href="#shop">Caps &amp; Socks</a></li>
                 <li><button onClick={() => setSizeGuideOpen(true)} style={{ color: '#cfccc2', fontSize: 12, padding: 0 }}>Size Guide</button></li>
               </ul>
             </div>
@@ -310,7 +311,7 @@ export default function App() {
                 <tr><td>2XL</td><td>46–49</td><td>38–41</td><td>31</td></tr>
               </tbody>
             </table>
-            <p>Caps are one size with an adjustable strap. Joggers fit relaxed at the thigh with a tapered, barrel silhouette — take your usual waist size.</p>
+            <p>Caps are one size with an adjustable strap. FYS socks come in S/M (UK 5–8) and L/XL (UK 9–12). Joggers fit relaxed at the thigh with a tapered, barrel silhouette — take your usual waist size.</p>
           </div>
         </div>
       )}
