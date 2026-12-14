@@ -65,8 +65,8 @@ export default function CartDrawer({ open, lines, onClose, onQty, onRemove, onCh
         <div className="drawer-scroll">
           {resolved.length === 0 ? (
             <div className="cart-empty">
-              <div className="big">Empty cart.<br />Empty grind.</div>
-              <p>No pieces yet. The rack won't clear itself — go find something that fits the work.</p>
+              <div className="big">Nothing here yet.</div>
+              <p>Start with the pieces you’ll live in. One tee goes further than you think.</p>
               <button className="btn btn-primary" onClick={onClose}>Shop the line-up</button>
             </div>
           ) : (
