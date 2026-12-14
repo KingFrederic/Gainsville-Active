@@ -65,7 +65,7 @@ Slower and softer than today. Remove the pulsing red "live" dot and the gym-bro 
 ## 6. Homepage structure
 
 1. **Nav** — light, thin, sticky: SHOP · THE IDEA · COMMUNITY · HOW TO ORDER · cart, plus a quiet "Order on WhatsApp".
-2. **Hero** — split editorial: statement on paper beside one golden-hour Lagos street frame, two CTAs. No deadlift, no chalk.
+2. **Hero** — a single **16:9** band: one golden-hour Lagos frame, full bleed behind the copy, dissolving into the paper along its left and bottom edges. Two CTAs. No deadlift, no chalk.
 3. **Ribbon** — GYM · COURT · STREETS · EVERYWHERE · FIND YOUR STRENGTH.
 4. **The Line-Up** — same products, same sizes/colours/cart, restyled with a styling hint ("one tee, three ways"). This is the first content section after the hero, so the products lead.
 5. **The Idea** — PERFORMANCE / LIFESTYLE / COMMUNITY as an editorial triptych on paper, reframed: *Built to train · Built to live · Built to belong*.

@@ -146,10 +146,6 @@ export default function App() {
 
           <div className="hero-media">
             <img src="/images/hero.jpg" alt="Two friends walking past a basketball court in Lagos at golden hour, wearing Gainsville tees, joggers and shorts" />
-            <div className="hero-caption">
-              <div className="k">Field notes — Lagos</div>
-              <div className="v">The hours after the session count too.</div>
-            </div>
           </div>
         </div>
       </section>
