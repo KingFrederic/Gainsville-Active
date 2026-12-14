@@ -64,15 +64,16 @@ Slower and softer than today. Remove the pulsing red "live" dot and the gym-bro 
 
 ## 6. Homepage structure
 
-1. **Nav** — light, thin, sticky: SHOP · HOW WE MOVE · COMMUNITY · ABOUT · cart, plus a quiet "Order on WhatsApp".
-2. **Hero** — one full-bleed golden-hour street/court frame, one statement, two CTAs, small `FIND YOUR STRENGTH` ribbon. No deadlift, no chalk.
+1. **Nav** — light, thin, sticky: SHOP · THE IDEA · COMMUNITY · HOW TO ORDER · cart, plus a quiet "Order on WhatsApp".
+2. **Hero** — split editorial: statement on paper beside one golden-hour Lagos street frame, two CTAs. No deadlift, no chalk.
 3. **Ribbon** — GYM · COURT · STREETS · EVERYWHERE · FIND YOUR STRENGTH.
-4. **How We Move** — four to five story cards (City Athlete, Court Culture, Sunday Football, The Morning Run, Off-Duty), each with its one-line message from the doc.
-5. **The Line-Up** — same products, same sizes/colours/cart, restyled with a styling hint ("one tee, three ways").
-6. **The Idea** — PERFORMANCE / LIFESTYLE / COMMUNITY as an editorial triptych on paper, reframed: *Built to train · Built to live · Built to belong*.
-7. **Community banner** — "Different ways to move. One way to live." + #GainsvilleInMotion.
-8. **How to Order** — unchanged flow, warmed up visually.
-9. **Footer** — light, oversized wordmark, muted links, EST. 2022 · Lagos.
+4. **The Line-Up** — same products, same sizes/colours/cart, restyled with a styling hint ("one tee, three ways"). This is the first content section after the hero, so the products lead.
+5. **The Idea** — PERFORMANCE / LIFESTYLE / COMMUNITY as an editorial triptych on paper, reframed: *Built to train · Built to live · Built to belong*.
+6. **Community banner** — "Different ways to move. One way to live." + #GainsvilleInMotion.
+7. **How to Order** — unchanged flow, warmed up visually.
+8. **Footer** — light, oversized wordmark, muted links, EST. 2022 · Lagos.
+
+> **Revision (v2):** the "How We Move" story-card section was removed — five large lifestyle images competed with the product grid. The lifestyle feel is now carried by the hero photograph, the community banner and the copy, so the line-up takes focus immediately after the hero. The shoot concepts live in the strategy doc and on Instagram, not on the storefront.
 
 ## 7. What we keep
 

@@ -9,45 +9,6 @@ import CartDrawer from './components/CartDrawer';
 
 const MARQUEE = ['FIND YOUR STRENGTH', 'GYM', 'COURT', 'STREETS', 'EVERYWHERE', 'FROM TRAINING TO EVERYTHING AFTER'];
 
-const WORLDS = [
-  {
-    id: 'city',
-    tag: 'Everyday',
-    idx: '01 — The City Athlete',
-    title: 'The City Athlete',
-    msg: 'Movement doesn’t stop when the workout ends.',
-    img: '/images/city-athlete.jpg',
-    alt: 'Two friends walking through a sunlit city district in Lagos wearing Gainsville tees, joggers and shorts',
-  },
-  {
-    id: 'court',
-    tag: 'Basketball',
-    idx: '02 — Court Culture',
-    title: 'Court Culture',
-    msg: 'More than a game. It’s a way of life.',
-    img: '/images/court-culture.jpg',
-    alt: 'Streetball players talking on an outdoor court in Lagos at golden hour',
-  },
-  {
-    id: 'football',
-    tag: 'Football',
-    idx: '03 — Sunday Football',
-    title: 'Sunday Football',
-    msg: 'Made for the moments around the game.',
-    img: '/images/sunday-football.jpg',
-    alt: 'A five-a-side group arriving at a Lagos pitch at sunset in tees, joggers and caps',
-  },
-  {
-    id: 'run',
-    tag: 'Running',
-    idx: '04 — The Morning Run',
-    title: 'The Morning Run',
-    msg: 'Show up for yourself.',
-    img: '/images/morning-run.jpg',
-    alt: 'Two runners on a waterfront promenade at sunrise in Gainsville running kit',
-  },
-];
-
 export default function App() {
   const [cart, setCart] = useState<CartLine[]>(() => loadCart());
   const [cartOpen, setCartOpen] = useState(false);
@@ -136,7 +97,6 @@ export default function App() {
         </a>
         <nav aria-label="Sections">
           <ul className="nav-links">
-            <li><a href="#move">How We Move</a></li>
             <li><a href="#shop">The Line-Up</a></li>
             <li><a href="#idea">The Idea</a></li>
             <li><a href="#community">Community</a></li>
@@ -203,63 +163,12 @@ export default function App() {
         </div>
       </div>
 
-      {/* ── HOW WE MOVE ──────────────────────────────── */}
-      <section className="section-pad" id="move" aria-label="How Gainsville moves — the communities and everyday places">
-        <div className="container">
-          <div className="move-head">
-            <div data-reveal>
-              <div className="eyebrow">01 — How we move</div>
-              <h2 className="h-display">
-                Made for the moments<br />
-                <span className="accent">around the game.</span>
-              </h2>
-            </div>
-            <p className="lede" data-reveal>
-              The gym is where Gainsville started — not where it ends. Four worlds, one wardrobe:
-              court, pitch, promenade and the walk home.
-            </p>
-          </div>
-
-          <div className="worlds">
-            {WORLDS.map((w) => (
-              <a className="world-card" href="#shop" key={w.id} data-reveal>
-                <div className="world-media">
-                  <span className="world-tag">{w.tag}</span>
-                  <img src={w.img} alt={w.alt} loading="lazy" />
-                </div>
-                <div className="world-body">
-                  <span className="world-idx">{w.idx}</span>
-                  <h3 className="world-title">{w.title}</h3>
-                  <p className="world-msg">{w.msg}</p>
-                  <span className="world-link">Shop the look</span>
-                </div>
-              </a>
-            ))}
-          </div>
-
-          <div className="world-wide" data-reveal>
-            <div className="world-wide-media">
-              <img src="/images/off-duty.jpg" alt="Two friends laughing over iced coffee at a sunlit café terrace in Lagos, wearing Gainsville tees with jeans and shorts" loading="lazy" />
-            </div>
-            <div className="world-wide-copy">
-              <div className="eyebrow" style={{ marginBottom: 0 }}>05 — Off-duty</div>
-              <p className="quote">Comfort for wherever the day takes you.</p>
-              <p>
-                A heavyweight tee with jeans, joggers with a cap, a relaxed layer for the evening.
-                Off-duty is still Gainsville — just at a slower pace.
-              </p>
-              <a className="world-link" href="#shop">Shop the look</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── THE LINE-UP ──────────────────────────────── */}
       <section className="section-pad shop-band" id="shop" aria-label="Shop the Gainsville collection">
         <div className="container">
           <div className="shop-head">
             <div data-reveal>
-              <div className="eyebrow">02 — The collection</div>
+              <div className="eyebrow">01 — The collection</div>
               <h2 className="h-display">The Line-Up</h2>
             </div>
             <p data-reveal>
@@ -293,7 +202,7 @@ export default function App() {
       <section className="section-pad" id="idea" aria-label="The Gainsville brand idea">
         <div className="container">
           <div className="idea-head" data-reveal>
-            <div className="eyebrow">03 — The idea</div>
+            <div className="eyebrow">02 — The idea</div>
             <h2 className="h-display">
               Built to train. Built to <span className="accent">live</span>. Built to belong.
             </h2>
@@ -354,7 +263,7 @@ export default function App() {
       <section className="section-pad order-band" id="order" aria-label="How to order">
         <div className="container">
           <div data-reveal>
-            <div className="eyebrow">04 — How it works</div>
+            <div className="eyebrow">03 — How it works</div>
             <h2 className="h-display">Pick it. WhatsApp it.<br /><span className="accent">Doorstep.</span></h2>
           </div>
 
