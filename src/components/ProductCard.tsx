@@ -86,7 +86,7 @@ export default function ProductCard({ product, onAdd, onQuickView }: Props) {
 
         <button className="add-btn" onClick={handleAdd}>
           {sizeHint ? (
-            <span style={{ color: '#ffb3c0' }}>PICK A SIZE FIRST</span>
+            <span style={{ color: 'var(--burgundy)' }}>Pick a size first</span>
           ) : (
             <>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

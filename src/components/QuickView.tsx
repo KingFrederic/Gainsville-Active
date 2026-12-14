@@ -71,7 +71,7 @@ export default function QuickView({ product, onClose, onAdd }: Props) {
           <div className="modal-price">{formatNaira(product.price)}</div>
           <p className="modal-desc">{product.description}</p>
 
-          <div className="card-code" style={{ color: '#8b8b84' }}>{product.code}</div>
+          <div className="card-code">{product.code}</div>
 
           <div className="swatches" role="radiogroup" aria-label="Colourway">
             {product.variants.map((v, i) => (
@@ -80,7 +80,7 @@ export default function QuickView({ product, onClose, onAdd }: Props) {
                       onClick={() => setVariantIdx(i)} />
             ))}
           </div>
-          <div className="variant-label" style={{ color: '#55554f' }}>{variant.label}</div>
+          <div className="variant-label">{variant.label}</div>
 
           {product.hasPrintToggle && (
             <div className="print-toggle">

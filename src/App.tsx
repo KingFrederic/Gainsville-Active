@@ -7,7 +7,46 @@ import ProductCard from './components/ProductCard';
 import QuickView from './components/QuickView';
 import CartDrawer from './components/CartDrawer';
 
-const MARQUEE = ['FIND YOUR STRENGTH', 'EST. 2022', 'ACTIVEWEAR FOR AN ACTIVE LIFESTYLE', 'GAINSVILLE®'];
+const MARQUEE = ['FIND YOUR STRENGTH', 'GYM', 'COURT', 'STREETS', 'EVERYWHERE', 'FROM TRAINING TO EVERYTHING AFTER'];
+
+const WORLDS = [
+  {
+    id: 'city',
+    tag: 'Everyday',
+    idx: '01 — The City Athlete',
+    title: 'The City Athlete',
+    msg: 'Movement doesn’t stop when the workout ends.',
+    img: '/images/city-athlete.jpg',
+    alt: 'Two friends walking through a sunlit city district in Lagos wearing Gainsville tees, joggers and shorts',
+  },
+  {
+    id: 'court',
+    tag: 'Basketball',
+    idx: '02 — Court Culture',
+    title: 'Court Culture',
+    msg: 'More than a game. It’s a way of life.',
+    img: '/images/court-culture.jpg',
+    alt: 'Streetball players talking on an outdoor court in Lagos at golden hour',
+  },
+  {
+    id: 'football',
+    tag: 'Football',
+    idx: '03 — Sunday Football',
+    title: 'Sunday Football',
+    msg: 'Made for the moments around the game.',
+    img: '/images/sunday-football.jpg',
+    alt: 'A five-a-side group arriving at a Lagos pitch at sunset in tees, joggers and caps',
+  },
+  {
+    id: 'run',
+    tag: 'Running',
+    idx: '04 — The Morning Run',
+    title: 'The Morning Run',
+    msg: 'Show up for yourself.',
+    img: '/images/morning-run.jpg',
+    alt: 'Two runners on a waterfront promenade at sunrise in Gainsville running kit',
+  },
+];
 
 export default function App() {
   const [cart, setCart] = useState<CartLine[]>(() => loadCart());
@@ -24,6 +63,28 @@ export default function App() {
     const t = window.setTimeout(() => setToast(null), 2400);
     return () => window.clearTimeout(t);
   }, [toast]);
+
+  /* soft reveal on scroll */
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
 
   const showToast = useCallback((msg: string) => setToast(msg), []);
 
@@ -65,62 +126,75 @@ export default function App() {
   return (
     <div className="grain">
       {/* ── ANNOUNCEMENT ─────────────────────────────── */}
-      <div className="announce">NATIONWIDE DELIVERY <b>◆</b> ORDER VIA WHATSAPP <b>◆</b> EST. 2022 <b>◆</b> <b>FIND YOUR STRENGTH</b></div>
+      <div className="announce">Nationwide delivery <b>✦</b> Order via WhatsApp <b>✦</b> Est. 2022, Lagos <b>✦</b> Find Your Strength</div>
 
       {/* ── NAV ──────────────────────────────────────── */}
       <header className="nav">
         <a className="nav-logo" href="#top" aria-label="Gainsville — home">
           <span className="word">GAINSVILLE<sup>®</sup></span>
-          <span className="est">EST · 2022</span>
+          <span className="est">Active Lifestyle</span>
         </a>
         <nav aria-label="Sections">
           <ul className="nav-links">
+            <li><a href="#move">How We Move</a></li>
             <li><a href="#shop">The Line-Up</a></li>
-            <li><a href="#brand">The Brand</a></li>
+            <li><a href="#idea">The Idea</a></li>
+            <li><a href="#community">Community</a></li>
             <li><a href="#order">How to Order</a></li>
             <li><button className="nav-action" onClick={() => setSizeGuideOpen(true)}>Size Guide</button></li>
           </ul>
         </nav>
         <button className="cart-btn" onClick={() => setCartOpen(true)} aria-label={`Open cart, ${count} items`}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M6 6h15l-1.5 9.5a2 2 0 0 1-2 1.5H9a2 2 0 0 1-2-1.6L5.4 4.4A1.5 1.5 0 0 0 3.9 3H2"/><circle cx="10.5" cy="20.4" r="1.4"/><circle cx="16" cy="20.4" r="1.4"/>
           </svg>
-          CART
+          Cart
           <span className="count">{count}</span>
         </button>
       </header>
 
       {/* ── HERO ─────────────────────────────────────── */}
-      <section className="hero" id="top" aria-label="Gainsville hero">
-        <div className="hero-bg" aria-hidden="true" />
-        <div className="hero-scrim" aria-hidden="true" />
-        <div className="hero-content">
-          <span className="hero-eyebrow"><span className="pulse-dot" /> New drop — FYS Socks &amp; Arm-cut Sleeveless</span>
-          <p className="hero-tag">Activewear for an Active Lifestyle — FIND YOUR STRENGTH</p>
-          <h1>FIND<br />YOUR<br /><span className="outline">STR</span><span className="red">ENGTH</span></h1>
-          <p className="hero-sub">
-            <b>GAINSVILLE®</b> builds heavyweight tees, washed tanks, barrel joggers, caps and socks for people who train — and for everyone who lives like they do. <b>From the gym to the streets. EST. 2022.</b>
-          </p>
-          <div className="hero-ctas">
-            <a className="btn btn-primary" href="#shop">
-              Shop the Line-Up
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-            </a>
-            <a className="btn btn-ghost" href={waHello} target="_blank" rel="noreferrer">
-              Order on WhatsApp
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.59-.49-.5-.68-.51h-.58c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.51 0 1.48 1.08 2.92 1.23 3.12.15.2 2.12 3.23 5.13 4.53.72.31 1.27.5 1.71.64.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-4.9 4.81h-.01a9.3 9.3 0 0 1-4.88-1.4l-.35-.21-3.63.95.97-3.54-.23-.36a7.72 7.72 0 0 1-1.18-4.11 7.77 7.77 0 0 1 7.75-7.73 7.7 7.7 0 0 1 5.48 2.27 7.68 7.68 0 0 1 2.27 5.47 7.75 7.75 0 0 1-7.77 7.66m6.6-18.3A9.67 9.67 0 0 0 12.57 0C5.72 0 .2 5.52.2 12.38c0 2.18.57 4.31 1.65 6.19L.1 24l5.6-1.47a12.35 12.35 0 0 0 5.87 1.49h.01c6.85 0 12.37-5.52 12.37-12.37a12.3 12.3 0 0 0-3.77-8.83"/></svg>
-            </a>
+      <section className="hero" id="top" aria-label="Gainsville — athleisure for movement and everyday life">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <span className="hero-eyebrow">Activewear for an active lifestyle</span>
+            <h1>
+              Movement doesn’t stop<br />
+              when the <span className="accent">workout</span> ends.
+            </h1>
+            <p className="hero-serif">Gainsville is athleisure for movement and everyday life.</p>
+            <p className="hero-sub">
+              Heavyweight tees, washed tanks, barrel joggers and camp caps for the court, the pitch, the run — and
+              everything after. <b>Designed in Lagos. Worn wherever the day takes you.</b>
+            </p>
+            <div className="hero-ctas">
+              <a className="btn btn-primary" href="#shop">
+                Shop the line-up
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a className="btn btn-ghost" href={waHello} target="_blank" rel="noreferrer">
+                Order on WhatsApp
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.59-.49-.5-.68-.51h-.58c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.51 0 1.48 1.08 2.92 1.23 3.12.15.2 2.12 3.23 5.13 4.53.72.31 1.27.5 1.71.64.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-4.9 4.81h-.01a9.3 9.3 0 0 1-4.88-1.4l-.35-.21-3.63.95.97-3.54-.23-.36a7.72 7.72 0 0 1-1.18-4.11 7.77 7.77 0 0 1 7.75-7.73 7.7 7.7 0 0 1 5.48 2.27 7.68 7.68 0 0 1 2.27 5.47 7.75 7.75 0 0 1-7.77 7.66m6.6-18.3A9.67 9.67 0 0 0 12.57 0C5.72 0 .2 5.52.2 12.38c0 2.18.57 4.31 1.65 6.19L.1 24l5.6-1.47a12.35 12.35 0 0 0 5.87 1.49h.01c6.85 0 12.37-5.52 12.37-12.37a12.3 12.3 0 0 0-3.77-8.83"/></svg>
+              </a>
+            </div>
+            <div className="hero-stats" aria-hidden="true">
+              <div><div className="num">06</div><div className="lbl">Ways to move</div></div>
+              <div><div className="num">Est <em>2022</em></div><div className="lbl">Lagos, Nigeria</div></div>
+              <div><div className="num"><em>100</em>%</div><div className="lbl">Own brand</div></div>
+            </div>
           </div>
-          <div className="hero-meta" aria-hidden="true">
-            <div><div className="num">{PRODUCTS.length}</div><div className="lbl">Styles in the Line-Up</div></div>
-            <div><div className="num">EST<em>2022</em></div><div className="lbl">Lagos, Nigeria</div></div>
-            <div><div className="num"><em>100</em>%</div><div className="lbl">Own Brand</div></div>
+
+          <div className="hero-media">
+            <img src="/images/hero.jpg" alt="Two friends walking past a basketball court in Lagos at golden hour, wearing Gainsville tees, joggers and shorts" />
+            <div className="hero-caption">
+              <div className="k">Field notes — Lagos</div>
+              <div className="v">The hours after the session count too.</div>
+            </div>
           </div>
         </div>
-        <div className="hero-side" aria-hidden="true">Activewear for an Active Lifestyle</div>
       </section>
 
-      {/* ── MARQUEE ──────────────────────────────────── */}
+      {/* ── RIBBON ───────────────────────────────────── */}
       <div className="marquee" aria-hidden="true">
         <div className="marquee-track">
           {[...MARQUEE, ...MARQUEE, ...MARQUEE, ...MARQUEE].map((t, i) => (
@@ -129,15 +203,69 @@ export default function App() {
         </div>
       </div>
 
-      {/* ── SHOP / THE LINE-UP ───────────────────────── */}
-      <section className="section-pad" id="shop" aria-label="Shop the Gainsville collection">
+      {/* ── HOW WE MOVE ──────────────────────────────── */}
+      <section className="section-pad" id="move" aria-label="How Gainsville moves — the communities and everyday places">
+        <div className="container">
+          <div className="move-head">
+            <div data-reveal>
+              <div className="eyebrow">01 — How we move</div>
+              <h2 className="h-display">
+                Made for the moments<br />
+                <span className="accent">around the game.</span>
+              </h2>
+            </div>
+            <p className="lede" data-reveal>
+              The gym is where Gainsville started — not where it ends. Four worlds, one wardrobe:
+              court, pitch, promenade and the walk home.
+            </p>
+          </div>
+
+          <div className="worlds">
+            {WORLDS.map((w) => (
+              <a className="world-card" href="#shop" key={w.id} data-reveal>
+                <div className="world-media">
+                  <span className="world-tag">{w.tag}</span>
+                  <img src={w.img} alt={w.alt} loading="lazy" />
+                </div>
+                <div className="world-body">
+                  <span className="world-idx">{w.idx}</span>
+                  <h3 className="world-title">{w.title}</h3>
+                  <p className="world-msg">{w.msg}</p>
+                  <span className="world-link">Shop the look</span>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <div className="world-wide" data-reveal>
+            <div className="world-wide-media">
+              <img src="/images/off-duty.jpg" alt="Two friends laughing over iced coffee at a sunlit café terrace in Lagos, wearing Gainsville tees with jeans and shorts" loading="lazy" />
+            </div>
+            <div className="world-wide-copy">
+              <div className="eyebrow" style={{ marginBottom: 0 }}>05 — Off-duty</div>
+              <p className="quote">Comfort for wherever the day takes you.</p>
+              <p>
+                A heavyweight tee with jeans, joggers with a cap, a relaxed layer for the evening.
+                Off-duty is still Gainsville — just at a slower pace.
+              </p>
+              <a className="world-link" href="#shop">Shop the look</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── THE LINE-UP ──────────────────────────────── */}
+      <section className="section-pad shop-band" id="shop" aria-label="Shop the Gainsville collection">
         <div className="container">
           <div className="shop-head">
-            <div>
-              <div className="eyebrow">01 — The Collection</div>
-              <h2 className="h-display">THE<br /><span className="thin">LINE-UP</span></h2>
+            <div data-reveal>
+              <div className="eyebrow">02 — The collection</div>
+              <h2 className="h-display">The Line-Up</h2>
             </div>
-            <p>Heavy on the fleece, light on the excuses. Every colourway, every print — straight from the Gainsville lookbook, priced to move. Tap <b style={{ color: 'var(--ink)' }}>Add to Cart</b>, then check out on WhatsApp.</p>
+            <p data-reveal>
+              One tee, three ways. Every colourway and every print from the lookbook — heavyweight cotton,
+              washed tanks, barrel joggers and caps. Pick your size, then <b>check out on WhatsApp</b>.
+            </p>
           </div>
 
           <div className="filters" role="tablist" aria-label="Filter products">
@@ -161,68 +289,98 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── BRAND PILLARS ────────────────────────────── */}
-      <section className="pillars" id="brand" aria-label="The Gainsville brand">
-        <div className="pillars-grid">
-          <div className="pillar" data-word="POWER">
-            <div className="idx">01 / PERFORMANCE</div>
-            <h3>Built to<br />Train</h3>
-            <p>Heavyweight fleece, washed cotton, cut-sew muscle tanks and breathable mesh. Developed for the rack, the bar and the five-a-side — fabrics that survive the session and look better after it.</p>
+      {/* ── THE IDEA / PILLARS ───────────────────────── */}
+      <section className="section-pad" id="idea" aria-label="The Gainsville brand idea">
+        <div className="container">
+          <div className="idea-head" data-reveal>
+            <div className="eyebrow">03 — The idea</div>
+            <h2 className="h-display">
+              Built to train. Built to <span className="accent">live</span>. Built to belong.
+            </h2>
+            <p className="lede">
+              Strength isn’t only in the weight room. It’s the discipline to train, the determination to run
+              another kilometre, the confidence to try a new sport — or to wear exactly what you like.
+            </p>
           </div>
-          <div className="pillar" data-word="LIFE">
-            <div className="idx">02 / LIFESTYLE</div>
-            <h3>Built to<br />Live</h3>
-            <p>From the pitch to the café, the commute to the cold Saturday. Gainsville is activewear that carries you through the whole day — not just the hour you put in.</p>
-          </div>
-          <div className="pillar" data-word="TRIBE">
-            <div className="idx">03 / COMMUNITY</div>
-            <h3>Built to<br />Belong</h3>
-            <p>Athletes, lifters, runners, five-a-side crews and streetball sets — Gainsville is a community you wear. Tag <b style={{ color: 'var(--ink)' }}>#GainsvilleInMotion</b> and move with us.</p>
+
+          <div className="idea-grid">
+            <div className="idea-col" data-reveal>
+              <div className="idea-num">01 / Performance</div>
+              <h3>Built to train</h3>
+              <p>
+                Training, lifting, running and the five-a-side. The brand’s roots: heavyweight fleece, washed
+                cotton, cut-and-sew tanks and breathable mesh that survive the session and look better after it.
+              </p>
+            </div>
+            <div className="idea-col" data-reveal>
+              <div className="idea-num">02 / Lifestyle</div>
+              <h3>Built to live</h3>
+              <p>
+                Everyday styling, travel, cafés, relaxed weekends. A tee with jeans, joggers with a cap,
+                a light layer for the commute — clothes that carry you through the whole day, not just the hour.
+              </p>
+            </div>
+            <div className="idea-col" data-reveal>
+              <div className="idea-num">03 / Community</div>
+              <h3>Built to belong</h3>
+              <p>
+                Basketball courts, football pitches, running clubs and the people in them. Real members,
+                real stories, together in one wardrobe — tag <b style={{ color: 'var(--ink)' }}>#GainsvilleInMotion</b>.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ── COMMUNITY BANNER ─────────────────────────── */}
-      <section className="community" aria-label="The Gainsville community">
-        <img src="/images/community.jpg" alt="Athletes and friends training outdoors in Gainsville gear" loading="lazy" />
+      <section className="community" id="community" aria-label="The Gainsville community">
+        <img src="/images/community.jpg" alt="Runners stretching and warming up together on a Lagos street at sunrise, wearing Gainsville gear" loading="lazy" />
         <div className="scrim" aria-hidden="true" />
         <div className="container inner">
-          <div className="eyebrow">Different Ways To Move</div>
-          <blockquote>ONE WAY<br />TO <em>LIVE.</em></blockquote>
-          <p>Gym. Court. Streets. Work. Wherever the day takes you — Gainsville moves with you. Built for movement, styled for life.</p>
+          <div className="eyebrow">Different ways to move</div>
+          <blockquote>
+            Different ways to move.<br />
+            One <em>way to live.</em>
+          </blockquote>
+          <p>
+            Gym. Court. Streets. Work. Wherever the day takes you, Gainsville moves with you —
+            styled for life, made for movement.
+          </p>
           <span className="hashtag">#GainsvilleInMotion</span>
         </div>
       </section>
 
       {/* ── HOW TO ORDER ─────────────────────────────── */}
-      <section className="section-pad" id="order" aria-label="How to order">
+      <section className="section-pad order-band" id="order" aria-label="How to order">
         <div className="container">
-          <div className="eyebrow">02 — How It Works</div>
-          <h2 className="h-display">CART. WHATSAPP.<br /><span className="thin">DOORSTEP.</span></h2>
+          <div data-reveal>
+            <div className="eyebrow">04 — How it works</div>
+            <h2 className="h-display">Pick it. WhatsApp it.<br /><span className="accent">Doorstep.</span></h2>
+          </div>
 
           <div className="steps">
-            <div className="step">
+            <div className="step" data-reveal>
               <div className="n">01</div>
               <h4>Pick your pieces</h4>
               <p>Browse The Line-Up, choose colourways and sizes, and add everything to your cart. Your bag keeps everything — even if you refresh.</p>
             </div>
-            <div className="step">
+            <div className="step" data-reveal>
               <div className="n">02</div>
               <h4>Checkout on WhatsApp</h4>
               <p>Tap “Checkout on WhatsApp”. Your order — every piece, size, colourway and the full total — lands in our chat automatically. Nothing gets lost in translation.</p>
             </div>
-            <div className="step">
+            <div className="step" data-reveal>
               <div className="n">03</div>
               <h4>We confirm &amp; deliver</h4>
               <p>We confirm availability, delivery fee and payment (transfer or pay-on-delivery where available). Nationwide delivery — Lagos same/next-day.</p>
             </div>
           </div>
 
-          <div className="wa-strip">
+          <div className="wa-strip" data-reveal>
             <div>
               <div className="k">Prefer to order the old-school way?</div>
               <div className="num">+234 906 346 3179</div>
-              <div style={{ color: 'var(--muted)', fontSize: 11, marginTop: 6 }}>Chat us directly — we reply fast. 7 days a week.</div>
+              <div style={{ color: 'var(--stone)', fontSize: 11, marginTop: 6 }}>Chat us directly — we reply fast. 7 days a week.</div>
             </div>
             <a className="btn btn-primary" href={waHello} target="_blank" rel="noreferrer" style={{ background: 'var(--whatsapp)', color: '#062b16' }}>
               Chat on WhatsApp
@@ -238,8 +396,11 @@ export default function App() {
           <div className="footer-top">
             <div>
               <div className="footer-logo">GAINSVILLE<sup>®</sup></div>
-              <div className="footer-tag">Activewear for an Active Lifestyle</div>
-              <p className="footer-blurb">FIND YOUR STRENGTH. Heavyweight tees, washed tanks, barrel joggers and camp caps — designed in Lagos, worn everywhere life happens. EST. 2022.</p>
+              <div className="footer-tag">Athleisure for movement &amp; everyday life</div>
+              <p className="footer-blurb">
+                FIND YOUR STRENGTH. Heavyweight tees, washed tanks, barrel joggers and camp caps —
+                designed in Lagos, worn everywhere life happens. From training to everything after. EST. 2022.
+              </p>
             </div>
             <div>
               <h5>Shop</h5>
@@ -249,7 +410,7 @@ export default function App() {
                 <li><a href="#shop">Tanks</a></li>
                 <li><a href="#shop">Bottoms</a></li>
                 <li><a href="#shop">Caps &amp; Socks</a></li>
-                <li><button onClick={() => setSizeGuideOpen(true)} style={{ color: '#cfccc2', fontSize: 12, padding: 0 }}>Size Guide</button></li>
+                <li><button onClick={() => setSizeGuideOpen(true)} style={{ color: 'var(--ink-soft)', fontSize: 11.5, padding: 0 }}>Size Guide</button></li>
               </ul>
             </div>
             <div>
@@ -258,15 +419,15 @@ export default function App() {
                 <li><a href="#order">How to Order</a></li>
                 <li><a href="#order">Delivery &amp; Payment</a></li>
                 <li><a href="#order">Exchanges</a></li>
-                <li><a href="#brand">About Gainsville</a></li>
+                <li><a href="#idea">About Gainsville</a></li>
               </ul>
             </div>
             <div>
               <h5>Talk to us</h5>
               <ul>
                 <li><a className="footer-wa" href={waHello} target="_blank" rel="noreferrer">+234 906 346 3179 — WhatsApp</a></li>
-                <li><span style={{ color: 'var(--muted)', fontSize: 12 }}>Nationwide delivery · Lagos same/next-day</span></li>
-                <li><span style={{ color: 'var(--muted)', fontSize: 12 }}>Order online → confirm on WhatsApp</span></li>
+                <li><span style={{ color: 'var(--stone)', fontSize: 11.5 }}>Nationwide delivery · Lagos same/next-day</span></li>
+                <li><span style={{ color: 'var(--stone)', fontSize: 11.5 }}>Order online → confirm on WhatsApp</span></li>
               </ul>
             </div>
           </div>
@@ -281,10 +442,10 @@ export default function App() {
 
       {/* ── FLOATING WHATSAPP BUTTON ─────────────────── */}
       <a href={waHello} target="_blank" rel="noreferrer" aria-label="Chat with Gainsville on WhatsApp"
-         style={{ position: 'fixed', right: 18, bottom: 22, zIndex: 850, width: 58, height: 58, borderRadius: '50%', background: 'var(--whatsapp)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 12px 34px rgba(37,211,102,0.35)', transition: 'transform .25s' }}
-         onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.12)')}
+         style={{ position: 'fixed', right: 18, bottom: 22, zIndex: 850, width: 54, height: 54, borderRadius: '50%', background: 'var(--whatsapp)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 26px rgba(22,21,15,0.22)', transition: 'transform .25s' }}
+         onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.08)')}
          onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}>
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="#062b16" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.59-.49-.5-.68-.51h-.58c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.51 0 1.48 1.08 2.92 1.23 3.12.15.2 2.12 3.23 5.13 4.53.72.31 1.27.5 1.71.64.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-4.9 4.81h-.01a9.3 9.3 0 0 1-4.88-1.4l-.35-.21-3.63.95.97-3.54-.23-.36a7.72 7.72 0 0 1-1.18-4.11 7.77 7.77 0 0 1 7.75-7.73 7.7 7.7 0 0 1 5.48 2.27 7.68 7.68 0 0 1 2.27 5.47 7.75 7.75 0 0 1-7.77 7.66m6.6-18.3A9.67 9.67 0 0 0 12.57 0C5.72 0 .2 5.52.2 12.38c0 2.18.57 4.31 1.65 6.19L.1 24l5.6-1.47a12.35 12.35 0 0 0 5.87 1.49h.01c6.85 0 12.37-5.52 12.37-12.37a12.3 12.3 0 0 0-3.77-8.83"/></svg>
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="#062b16" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.59-.49-.5-.68-.51h-.58c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.51 0 1.48 1.08 2.92 1.23 3.12.15.2 2.12 3.23 5.13 4.53.72.31 1.27.5 1.71.64.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-4.9 4.81h-.01a9.3 9.3 0 0 1-4.88-1.4l-.35-.21-3.63.95.97-3.54-.23-.36a7.72 7.72 0 0 1-1.18-4.11 7.77 7.77 0 0 1 7.75-7.73 7.7 7.7 0 0 1 5.48 2.27 7.68 7.68 0 0 1 2.27 5.47 7.75 7.75 0 0 1-7.77 7.66m6.6-18.3A9.67 9.67 0 0 0 12.57 0C5.72 0 .2 5.52.2 12.38c0 2.18.57 4.31 1.65 6.19L.1 24l5.6-1.47a12.35 12.35 0 0 0 5.87 1.49h.01c6.85 0 12.37-5.52 12.37-12.37a12.3 12.3 0 0 0-3.77-8.83"/></svg>
       </a>
 
       {/* ── OVERLAYS ─────────────────────────────────── */}
