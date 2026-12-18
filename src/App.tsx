@@ -284,7 +284,7 @@ export default function App() {
           <div className="wa-strip" data-reveal>
             <div>
               <div className="k">Prefer to order the old-school way?</div>
-              <div className="num">+234 906 346 3179</div>
+              <div className="num">0708 660 5413</div>
               <div style={{ color: 'var(--stone)', fontSize: 11, marginTop: 6 }}>Chat us directly — we reply fast. 7 days a week.</div>
             </div>
             <a className="btn btn-primary" href={waHello} target="_blank" rel="noreferrer" style={{ background: 'var(--whatsapp)', color: '#062b16' }}>
@@ -330,7 +330,7 @@ export default function App() {
             <div>
               <h5>Talk to us</h5>
               <ul>
-                <li><a className="footer-wa" href={waHello} target="_blank" rel="noreferrer">+234 906 346 3179 — WhatsApp</a></li>
+                <li><a className="footer-wa" href={waHello} target="_blank" rel="noreferrer">0708 660 5413 — WhatsApp</a></li>
                 <li><span style={{ color: 'var(--stone)', fontSize: 11.5 }}>Nationwide delivery · Lagos same/next-day</span></li>
                 <li><span style={{ color: 'var(--stone)', fontSize: 11.5 }}>Order online → confirm on WhatsApp</span></li>
               </ul>
