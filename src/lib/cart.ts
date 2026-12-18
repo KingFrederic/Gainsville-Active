@@ -1,6 +1,6 @@
 import { PRODUCTS, formatNaira } from '../data/products';
 
-export const WHATSAPP_NUMBER = '2349063463179';
+export const WHATSAPP_NUMBER = '2347086605413';
 
 export interface CartLine {
   key: string;         // productId|variantId|size|printId
