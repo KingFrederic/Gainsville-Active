@@ -67,7 +67,7 @@ export default function CartDrawer({ open, lines, onClose, onQty, onRemove, onCh
             <div className="cart-empty">
               <div className="big">Nothing here yet.</div>
               <p>Start with the pieces you’ll live in. One tee goes further than you think.</p>
-              <button className="btn btn-primary" onClick={onClose}>Shop the line-up</button>
+              <button className="btn btn-primary" onClick={onClose}>Shop The Ville Collection</button>
             </div>
           ) : (
             resolved.map((r) => (

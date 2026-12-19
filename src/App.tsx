@@ -93,11 +93,10 @@ export default function App() {
       <header className="nav">
         <a className="nav-logo" href="#top" aria-label="Gainsville — home">
           <span className="word">GAINSVILLE<sup>®</sup></span>
-          <span className="est">Active Lifestyle</span>
         </a>
         <nav aria-label="Sections">
           <ul className="nav-links">
-            <li><a href="#shop">The Line-Up</a></li>
+            <li><a href="#shop">The Ville Collection</a></li>
             <li><a href="#idea">The Idea</a></li>
             <li><a href="#community">Community</a></li>
             <li><a href="#order">How to Order</a></li>
@@ -117,7 +116,7 @@ export default function App() {
       <section className="hero" id="top" aria-label="Gainsville — athleisure for movement and everyday life">
         <div className="hero-grid">
           <div className="hero-copy">
-            <span className="hero-eyebrow">Activewear for an active lifestyle</span>
+            <span className="hero-eyebrow">Activewear for everyday movement</span>
             <h1>
               Movement doesn’t stop<br />
               when the <span className="accent">workout</span> ends.
@@ -129,7 +128,7 @@ export default function App() {
             </p>
             <div className="hero-ctas">
               <a className="btn btn-primary" href="#shop">
-                Shop the line-up
+                Shop The Ville Collection
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
               <a className="btn btn-ghost" href={waHello} target="_blank" rel="noreferrer">
@@ -159,13 +158,13 @@ export default function App() {
         </div>
       </div>
 
-      {/* ── THE LINE-UP ──────────────────────────────── */}
-      <section className="section-pad shop-band" id="shop" aria-label="Shop the Gainsville collection">
+      {/* ── THE VILLE COLLECTION ─────────────────────── */}
+      <section className="section-pad shop-band" id="shop" aria-label="Shop The Ville Collection">
         <div className="container">
           <div className="shop-head">
             <div data-reveal>
               <div className="eyebrow">01 — The collection</div>
-              <h2 className="h-display">The Line-Up</h2>
+              <h2 className="h-display">The Ville Collection</h2>
             </div>
             <p data-reveal>
               One tee, three ways. Every colourway and every print from the lookbook — heavyweight cotton,
@@ -267,7 +266,7 @@ export default function App() {
             <div className="step" data-reveal>
               <div className="n">01</div>
               <h4>Pick your pieces</h4>
-              <p>Browse The Line-Up, choose colourways and sizes, and add everything to your cart. Your bag keeps everything — even if you refresh.</p>
+              <p>Browse The Ville Collection, choose colourways and sizes, and add everything to your cart. Your bag keeps everything — even if you refresh.</p>
             </div>
             <div className="step" data-reveal>
               <div className="n">02</div>
@@ -310,7 +309,7 @@ export default function App() {
             <div>
               <h5>Shop</h5>
               <ul>
-                <li><a href="#shop">The Line-Up</a></li>
+                <li><a href="#shop">The Ville Collection</a></li>
                 <li><a href="#shop">Tees</a></li>
                 <li><a href="#shop">Tanks</a></li>
                 <li><a href="#shop">Bottoms</a></li>
