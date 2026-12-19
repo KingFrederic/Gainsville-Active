@@ -106,7 +106,7 @@ export function buildWhatsAppMessage(lines: CartLine[], details: OrderDetails): 
 
   const lines2 = [
     '*GAINSVILLE — NEW ORDER*',
-    `ACTIVEWEAR FOR AN ACTIVE LIFESTYLE · ${date}, ${time}`,
+    `THE VILLE COLLECTION · ${date}, ${time}`,
     '--------------------------------',
     items,
     '--------------------------------',
