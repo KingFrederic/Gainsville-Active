@@ -89,7 +89,7 @@ const catalogue: Spec[] = [
     id: 'barrel-joggers',
     name: 'Barrel Joggers',
     category: 'bottoms',
-    price: 67500,
+    price: 68500,
     description: 'Statement barrel-leg joggers with a roomy, stacked silhouette and deep pockets.',
     fit: 'Barrel fit — wide leg, stacked',
     fabric: 'Heavyweight cotton fleece',
@@ -203,7 +203,7 @@ const catalogue: Spec[] = [
     fit: 'Boxy athletic fit',
     fabric: 'Breathable mesh polyester',
     badge: 'NEW',
-    variants: [v('black', 'Black', BLACK, '/products/mesh-jersey-front.jpg', '/products/mesh-jersey-back.jpg')],
+    variants: [v('black', 'Black', BLACK, '/products/mesh-jersey-back.jpg', '/products/mesh-jersey-front.jpg')],
   },
   {
     id: 'gainsville-sleeveless-tee',
@@ -252,10 +252,10 @@ const catalogue: Spec[] = [
   },
   {
     id: 'fys-arm-cut-sleeveless',
-    name: 'FYS Arm-cut Sleeveless',
+    name: 'SF Arm-cut Sleeveless',
     category: 'tanks',
     price: 40500,
-    description: 'Find Your Strength. Graphic arm-cut sleeveless with the creed printed on the reverse.',
+    description: 'SF graphic arm-cut sleeveless with Find Your Strength artwork and a creed printed on the reverse.',
     fit: 'Arm-cut athletic fit',
     fabric: 'Washed cotton jersey',
     badge: 'NEW',
@@ -266,10 +266,10 @@ const catalogue: Spec[] = [
   },
   {
     id: 'sf-arm-cut-sleeveless',
-    name: 'SF Arm-cut Sleeveless',
+    name: 'FYS Arm-cut Sleeveless',
     category: 'tanks',
     price: 43500,
-    description: 'SF arm-cut sleeveless styles in grey and charcoal, each shown with its matching back print.',
+    description: 'Find Your Strength arm-cut sleeveless styles in grey and charcoal, each shown with its matching back print.',
     fit: 'Arm-cut athletic fit',
     fabric: 'Washed cotton jersey',
     variants: [
