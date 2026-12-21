@@ -9,6 +9,57 @@ import CartDrawer from './components/CartDrawer';
 
 const MARQUEE = ['FIND YOUR STRENGTH', 'GYM', 'COURT', 'STREETS', 'EVERYWHERE', 'FROM TRAINING TO EVERYTHING AFTER'];
 
+const IDEA_CARDS = [
+  {
+    id: 'originals',
+    name: 'The Originals',
+    title: 'Needs no further introduction.',
+    image: '/images/collection-ideas/originals.jpg',
+    alt: 'The Originals collection: a grey tank, black mesh jersey, purple shorts, and grey trousers',
+    copy: 'Confidence in yourself. Pride in your identity. The freedom to be unapologetically who you are.',
+  },
+  {
+    id: 'sins',
+    name: 'Strong Is the New Sexy',
+    title: 'Strength, on her terms.',
+    image: '/images/collection-ideas/sins.jpg',
+    alt: 'Strong Is the New Sexy collection: a white tee, pink and charcoal tanks, and a navy cap',
+    copy: 'A timeless celebration of strength, femininity, and a woman embracing her power—beauty beyond appearance.',
+  },
+  {
+    id: 'pain',
+    name: 'Pain',
+    title: 'Choose how you respond.',
+    image: '/images/collection-ideas/pain.jpg',
+    alt: 'Pain graphic tees in black, charcoal, and navy',
+    copy: 'We cannot always choose what we experience. We can choose how we respond.',
+  },
+  {
+    id: 'fys',
+    name: 'Find Your Strength',
+    title: 'Become useful to others.',
+    image: '/images/collection-ideas/fys.jpg',
+    alt: 'Find Your Strength graphic tee and sleeveless top in washed grey',
+    copy: 'Pursue your fullest potential—not only to grow stronger, but to carry a little more for those around you.',
+  },
+  {
+    id: 'not-weak',
+    name: 'Not Weak',
+    title: 'You may simply be untrained.',
+    image: '/images/collection-ideas/not-weak.jpg',
+    alt: 'Not Weak collection tees in navy, white, and black',
+    copy: 'What you have yet to achieve is not beyond you. You are not weak; you may simply be untrained.',
+  },
+  {
+    id: 'ekun',
+    name: 'Ekun',
+    title: 'Quiet confidence.',
+    image: '/images/collection-ideas/ekun.jpg',
+    alt: 'Ekun tiger graphic tanks in black, navy, and pink',
+    copy: 'The tiger: a symbol of strength, power, and knowing what you are capable of. Strength need not announce itself.',
+  },
+];
+
 export default function App() {
   const [cart, setCart] = useState<CartLine[]>(() => loadCart());
   const [cartOpen, setCartOpen] = useState(false);
@@ -208,12 +259,15 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── THE IDEA / PILLARS ───────────────────────── */}
-      <section className="section-pad" id="idea" aria-label="The Gainsville brand idea">
+      {/* ── THE IDEA / COLLECTION STORIES ───────────── */}
+      <section className="section-pad idea-section" id="idea" aria-label="The ideas behind The Ville Collection">
         <div className="container">
           <div className="idea-head" data-reveal>
-            <div className="eyebrow">02 — The idea</div>
-            <h2 className="h-display">Ideas to live by.</h2>
+            <div className="idea-heading">
+              <div className="eyebrow">02 — The idea</div>
+              <h2 className="h-display">Ideas to live by.</h2>
+              <p className="idea-brandline">A collection of ideas, identities &amp; experiences.<br /><em>Wear what speaks to you.</em></p>
+            </div>
             <p className="lede">
               More than designs, this is a collection of ideas and experiences. Every design carries a thought, a feeling,
               or a philosophy that means something to us. These are not just designs to wear. They are ideas to live by.
@@ -221,30 +275,21 @@ export default function App() {
           </div>
 
           <div className="idea-grid">
-            <div className="idea-col" data-reveal>
-              <div className="idea-num">01 / Performance</div>
-              <h3>Built to train</h3>
-              <p>
-                Training, lifting, running and the five-a-side. The brand’s roots: heavyweight fleece, washed
-                cotton, cut-and-sew tanks and breathable mesh that survive the session and look better after it.
-              </p>
-            </div>
-            <div className="idea-col" data-reveal>
-              <div className="idea-num">02 / Lifestyle</div>
-              <h3>Built to live</h3>
-              <p>
-                Everyday styling, travel, cafés, relaxed weekends. A tee with jeans, joggers with a cap,
-                a light layer for the commute — clothes that carry you through the whole day, not just the hour.
-              </p>
-            </div>
-            <div className="idea-col" data-reveal>
-              <div className="idea-num">03 / Community</div>
-              <h3>Built to belong</h3>
-              <p>
-                Basketball courts, football pitches, running clubs and the people in them. Real members,
-                real stories, together in one wardrobe — tag <b style={{ color: 'var(--ink)' }}>#GainsvilleInMotion</b>.
-              </p>
-            </div>
+            {IDEA_CARDS.map((idea, index) => (
+              <article className="idea-card" data-reveal key={idea.id}>
+                <div className="idea-art">
+                  <img src={idea.image} alt={idea.alt} loading="lazy" />
+                </div>
+                <div className="idea-card-copy">
+                  <div className="idea-card-label">
+                    <span className="idea-num">0{index + 1}</span>
+                    <span>{idea.name}</span>
+                  </div>
+                  <h3>{idea.title}</h3>
+                  <p>{idea.copy}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
