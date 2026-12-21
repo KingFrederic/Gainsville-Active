@@ -87,12 +87,13 @@ export default function App() {
   return (
     <div className="grain">
       {/* ── ANNOUNCEMENT ─────────────────────────────── */}
-      <div className="announce">Nationwide delivery <b>✦</b> Order via WhatsApp <b>✦</b> Est. 2022, Lagos <b>✦</b> Find Your Strength</div>
+      <div className="announce">THE VILLE COLLECTION <b>✦</b> NEW COLLECTION NOW LIVE <b>✦</b> FIND YOUR STRENGTH</div>
 
       {/* ── NAV ──────────────────────────────────────── */}
       <header className="nav">
         <a className="nav-logo" href="#top" aria-label="Gainsville — home">
           <span className="word">GAINSVILLE<sup>®</sup></span>
+          <span className="est">EST. 2022</span>
         </a>
         <nav aria-label="Sections">
           <ul className="nav-links">
@@ -112,40 +113,44 @@ export default function App() {
         </button>
       </header>
 
-      {/* ── HERO ─────────────────────────────────────── */}
-      <section className="hero" id="top" aria-label="Gainsville — athleisure for movement and everyday life">
-        <div className="hero-grid">
-          <div className="hero-copy">
-            <span className="hero-eyebrow">Activewear for everyday movement</span>
-            <h1>
-              Movement doesn’t stop<br />
-              when the <span className="accent">workout</span> ends.
-            </h1>
-            <p className="hero-serif">Gainsville is athleisure for movement and everyday life.</p>
-            <p className="hero-sub">
-              Heavyweight tees, washed tanks, barrel joggers and camp caps for the court, the pitch, the run — and
-              everything after. <b>Designed in Lagos. Worn wherever the day takes you.</b>
-            </p>
-            <div className="hero-ctas">
-              <a className="btn btn-primary" href="#shop">
-                Shop The Ville Collection
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-              <a className="btn btn-ghost" href={waHello} target="_blank" rel="noreferrer">
-                Order on WhatsApp
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.59-.49-.5-.68-.51h-.58c-.2 0-.52.07-.8.37-.27.3-1.05 1.03-1.05 2.51 0 1.48 1.08 2.92 1.23 3.12.15.2 2.12 3.23 5.13 4.53.72.31 1.27.5 1.71.64.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-4.9 4.81h-.01a9.3 9.3 0 0 1-4.88-1.4l-.35-.21-3.63.95.97-3.54-.23-.36a7.72 7.72 0 0 1-1.18-4.11 7.77 7.77 0 0 1 7.75-7.73 7.7 7.7 0 0 1 5.48 2.27 7.68 7.68 0 0 1 2.27 5.47 7.75 7.75 0 0 1-7.77 7.66m6.6-18.3A9.67 9.67 0 0 0 12.57 0C5.72 0 .2 5.52.2 12.38c0 2.18.57 4.31 1.65 6.19L.1 24l5.6-1.47a12.35 12.35 0 0 0 5.87 1.49h.01c6.85 0 12.37-5.52 12.37-12.37a12.3 12.3 0 0 0-3.77-8.83"/></svg>
-              </a>
-            </div>
-            <div className="hero-stats" aria-hidden="true">
-              <div><div className="num">06</div><div className="lbl">Ways to move</div></div>
-              <div><div className="num">Est <em>2022</em></div><div className="lbl">Lagos, Nigeria</div></div>
-              <div><div className="num"><em>100</em>%</div><div className="lbl">Own brand</div></div>
-            </div>
-          </div>
+      {/* ── VILLE COLLECTION HERO ─────────────────────── */}
+      <section className="ville-hero" id="top" aria-label="Introducing The Ville Collection">
+        <img className="ville-hero-photo" src="/images/ville-collection-room.jpg" alt="" aria-hidden="true" />
+        <div className="ville-hero-shade" aria-hidden="true" />
+        <div className="ville-hero-copy">
+          <div className="ville-kicker"><span>Introducing</span><i /></div>
+          <h1 className="ville-title" aria-label="The Ville Collection">
+            <span>The</span><span className="ville-word">Ville</span><span className="collection-word">Collection</span>
+          </h1>
+          <div className="ville-motto">Find your strength <i /></div>
+          <p className="ville-deck">
+            A new chapter for Gainsville. The Ville Collection is a celebration of everyday strength — in how you move,
+            how you dress, and how you show up in the world.
+          </p>
+          <a className="ville-cta" href="#shop">
+            Shop The Ville Collection
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </a>
+        </div>
+        <div className="ville-cap-row" aria-hidden="true">
+          <img className="ville-cap cap-green" src="/products/catalog-athletic-cap-green.jpg" alt="" />
+          <img className="ville-cap cap-burgundy" src="/products/catalog-athletic-cap-burgundy.jpg" alt="" />
+          <img className="ville-cap cap-navy" src="/products/catalog-athletic-cap-navy.jpg" alt="" />
+        </div>
+      </section>
 
-          <div className="hero-media">
-            <img src="/images/hero.jpg" alt="Two friends walking past a basketball court in Lagos at golden hour, wearing Gainsville tees, joggers and shorts" />
-          </div>
+      <section className="benefit-strip" aria-label="The Ville Collection values">
+        <div className="benefit-item">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="m16 3 3.6 8.1 8.8.8-6.7 5.8 2 8.6-7.7-4.5-7.7 4.5 2-8.6-6.7-5.8 8.8-.8L16 3Z" /></svg>
+          <span>Timeless<br />designs</span>
+        </div>
+        <div className="benefit-item">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="16" cy="16" r="12" /><path d="M4 16h24M16 4c3.2 3.3 4.8 7.3 4.8 12S19.2 24.7 16 28c-3.2-3.3-4.8-7.3-4.8-12S12.8 7.3 16 4Z" /></svg>
+          <span>Premium<br />quality</span>
+        </div>
+        <div className="benefit-item">
+          <svg viewBox="0 0 36 32" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M18 16c-4.2-6.5-7-8.5-10-8.5a6.5 6.5 0 0 0 0 13c3 0 5.8-2 10-8.5Zm0 0c4.2 6.5 7 8.5 10 8.5a6.5 6.5 0 0 0 0-13c-3 0-5.8 2-10 8.5Z" /></svg>
+          <span>More than<br />a gym brand</span>
         </div>
       </section>
 
@@ -157,6 +162,21 @@ export default function App() {
           ))}
         </div>
       </div>
+
+      {/* ── COMMUNITY / COLLECTION PROMO ──────────────── */}
+      <section className="community-promo" id="community" aria-label="The Gainsville community">
+        <img src="/images/community.jpg" alt="Gainsville community athletes together outdoors at golden hour" loading="lazy" />
+        <div className="community-promo-shade" aria-hidden="true" />
+        <div className="community-promo-content">
+          <div className="eyebrow">The Ville Collection</div>
+          <h2>Dress the<br /><em>lifestyle.</em></h2>
+          <p>Different ways to move. One way to live. <span>#GainsvilleInMotion</span></p>
+          <a className="community-promo-cta" href="#shop">
+            Explore The Collection
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+          </a>
+        </div>
+      </section>
 
       {/* ── THE VILLE COLLECTION ─────────────────────── */}
       <section className="section-pad shop-band" id="shop" aria-label="Shop The Ville Collection">
@@ -198,12 +218,10 @@ export default function App() {
         <div className="container">
           <div className="idea-head" data-reveal>
             <div className="eyebrow">02 — The idea</div>
-            <h2 className="h-display">
-              Built to train. Built to <span className="accent">live</span>. Built to belong.
-            </h2>
+            <h2 className="h-display">Ideas to live by.</h2>
             <p className="lede">
-              Strength isn’t only in the weight room. It’s the discipline to train, the determination to run
-              another kilometre, the confidence to try a new sport — or to wear exactly what you like.
+              More than designs, this is a collection of ideas and experiences. Every design carries a thought, a feeling,
+              or a philosophy that means something to us. These are not just designs to wear. They are ideas to live by.
             </p>
           </div>
 
@@ -233,24 +251,6 @@ export default function App() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── COMMUNITY BANNER ─────────────────────────── */}
-      <section className="community" id="community" aria-label="The Gainsville community">
-        <img src="/images/community.jpg" alt="Runners stretching and warming up together on a Lagos street at sunrise, wearing Gainsville gear" loading="lazy" />
-        <div className="scrim" aria-hidden="true" />
-        <div className="container inner">
-          <div className="eyebrow">Different ways to move</div>
-          <blockquote>
-            Different ways to move.<br />
-            One <em>way to live.</em>
-          </blockquote>
-          <p>
-            Gym. Court. Streets. Work. Wherever the day takes you, Gainsville moves with you —
-            styled for life, made for movement.
-          </p>
-          <span className="hashtag">#GainsvilleInMotion</span>
         </div>
       </section>
 
