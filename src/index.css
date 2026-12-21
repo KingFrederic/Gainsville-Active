@@ -793,32 +793,6 @@ select.field { appearance: none; }
 }
 .ville-cta:hover { background: rgba(255, 250, 243, 0.13); border-color: #fff; transform: translateY(-2px); }
 .ville-cta svg, .community-promo-cta svg { width: 16px; height: 16px; }
-.ville-cap-row {
-  position: absolute;
-  z-index: 2;
-  right: 1.5%;
-  bottom: 7px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  width: min(57%, 790px);
-  height: clamp(190px, 27vw, 350px);
-  pointer-events: none;
-}
-.ville-cap {
-  display: block;
-  width: 36%;
-  height: 100%;
-  margin-left: -4.5%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  filter: drop-shadow(0 13px 12px rgba(0, 0, 0, 0.28));
-}
-.ville-cap:first-child { margin-left: 0; }
-.cap-green { transform: rotate(-12deg) translateY(7px); }
-.cap-burgundy { transform: rotate(-2deg) translateY(-9px); }
-.cap-navy { transform: rotate(10deg) translateY(1px); }
-
 .benefit-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -906,11 +880,16 @@ select.field { appearance: none; }
   .nav { background: #090908; }
   .nav-links { border-top-color: rgba(255, 255, 255, 0.13); }
   .nav-links a, .nav-action { color: rgba(248, 245, 239, 0.85); }
-  .ville-hero { min-height: clamp(680px, calc(100svh - 120px), 820px); }
-  .ville-hero-photo { object-position: 68% 50%; }
+  .ville-hero { min-height: clamp(740px, calc(100svh - 100px), 880px); background: #211a15; }
+  .ville-hero-photo {
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center bottom;
+  }
   .ville-hero-shade {
-    background: linear-gradient(90deg, rgba(8, 7, 6, 0.72) 0%, rgba(8, 7, 6, 0.52) 56%, rgba(8, 7, 6, 0.1) 100%),
-                linear-gradient(0deg, rgba(8, 7, 6, 0.24) 0%, transparent 48%);
+    background: linear-gradient(180deg, rgba(8, 7, 6, 0.96) 0%, rgba(8, 7, 6, 0.9) 48%, rgba(8, 7, 6, 0.62) 72%, rgba(8, 7, 6, 0.02) 100%);
   }
   .ville-hero-copy { width: 100%; padding: 48px 23px 250px; }
   .ville-kicker, .ville-motto { font-size: 8px; letter-spacing: 0.3em; gap: 10px; }
@@ -922,12 +901,6 @@ select.field { appearance: none; }
   .ville-motto i { width: 28px; }
   .ville-deck { max-width: 310px; margin-top: 17px; font-size: 12px; line-height: 1.55; }
   .ville-cta { min-height: 42px; margin-top: 18px; padding: 0 16px; font-size: 7.5px; letter-spacing: 0.15em; gap: 7px; }
-  .ville-cap-row { right: 0; bottom: 0; width: 100%; height: 205px; }
-  .ville-cap { width: 39%; margin-left: -8%; }
-  .ville-cap:first-child { margin-left: 0; }
-  .cap-green { transform: rotate(-12deg) translateY(8px); }
-  .cap-burgundy { transform: rotate(-2deg) translateY(-8px); }
-  .cap-navy { transform: rotate(10deg) translateY(3px); }
   .benefit-strip { padding: 14px 10px; }
   .benefit-item { min-height: 48px; gap: 6px; font-size: 7px; letter-spacing: 0.12em; }
   .benefit-item svg { width: 20px; height: 20px; }

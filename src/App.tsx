@@ -115,7 +115,7 @@ export default function App() {
 
       {/* ── VILLE COLLECTION HERO ─────────────────────── */}
       <section className="ville-hero" id="top" aria-label="Introducing The Ville Collection">
-        <img className="ville-hero-photo" src="/images/ville-collection-room.jpg" alt="" aria-hidden="true" />
+        <img className="ville-hero-photo" src="/images/ville-collection-caps.png" alt="Three Gainsville Athletic Club caps in forest green, burgundy, and navy displayed on a wooden chair in warm light" />
         <div className="ville-hero-shade" aria-hidden="true" />
         <div className="ville-hero-copy">
           <div className="ville-kicker"><span>Introducing</span><i /></div>
@@ -131,11 +131,6 @@ export default function App() {
             Shop The Ville Collection
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
           </a>
-        </div>
-        <div className="ville-cap-row" aria-hidden="true">
-          <img className="ville-cap cap-green" src="/products/catalog-athletic-cap-green.jpg" alt="" />
-          <img className="ville-cap cap-burgundy" src="/products/catalog-athletic-cap-burgundy.jpg" alt="" />
-          <img className="ville-cap cap-navy" src="/products/catalog-athletic-cap-navy.jpg" alt="" />
         </div>
       </section>
 
