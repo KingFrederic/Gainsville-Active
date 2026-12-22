@@ -14,48 +14,36 @@ const IDEA_CARDS = [
     id: 'originals',
     name: 'The Originals',
     title: 'Needs no further introduction.',
-    image: '/images/collection-ideas/originals.jpg',
-    alt: 'The Originals collection: a grey tank, black mesh jersey, purple shorts, and grey trousers',
     copy: 'Confidence in yourself. Pride in your identity. The freedom to be unapologetically who you are.',
   },
   {
     id: 'sins',
     name: 'Strong Is the New Sexy',
     title: 'Strength, on her terms.',
-    image: '/images/collection-ideas/sins.jpg',
-    alt: 'Strong Is the New Sexy collection: a white tee, pink and charcoal tanks, and a navy cap',
     copy: 'A timeless celebration of strength, femininity, and a woman embracing her power—beauty beyond appearance.',
   },
   {
     id: 'pain',
     name: 'Pain',
     title: 'Choose how you respond.',
-    image: '/images/collection-ideas/pain.jpg',
-    alt: 'Pain graphic tees in black, charcoal, and navy',
     copy: 'We cannot always choose what we experience. We can choose how we respond.',
   },
   {
     id: 'fys',
     name: 'Find Your Strength',
     title: 'Become useful to others.',
-    image: '/images/collection-ideas/fys.jpg',
-    alt: 'Find Your Strength graphic tee and sleeveless top in washed grey',
     copy: 'Pursue your fullest potential—not only to grow stronger, but to carry a little more for those around you.',
   },
   {
     id: 'not-weak',
     name: 'Not Weak',
     title: 'You may simply be untrained.',
-    image: '/images/collection-ideas/not-weak.jpg',
-    alt: 'Not Weak collection tees in navy, white, and black',
     copy: 'What you have yet to achieve is not beyond you. You are not weak; you may simply be untrained.',
   },
   {
     id: 'ekun',
     name: 'Ekun',
     title: 'Quiet confidence.',
-    image: '/images/collection-ideas/ekun.jpg',
-    alt: 'Ekun tiger graphic tanks in black, navy, and pink',
     copy: 'The tiger: a symbol of strength, power, and knowing what you are capable of. Strength need not announce itself.',
   },
 ];
@@ -66,6 +54,7 @@ export default function App() {
   const [quickView, setQuickView] = useState<Product | null>(null);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [filter, setFilter] = useState<Category | 'all'>('all');
+  const [activeIdeaId, setActiveIdeaId] = useState('pain');
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => { saveCart(cart); }, [cart]);
@@ -259,38 +248,82 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── THE IDEA / COLLECTION STORIES ───────────── */}
+      {/* ── THE IDEA / COLLECTION ACCORDION ──────────── */}
       <section className="section-pad idea-section" id="idea" aria-label="The ideas behind The Ville Collection">
         <div className="container">
-          <div className="idea-head" data-reveal>
-            <div className="idea-heading">
-              <div className="eyebrow">02 — The idea</div>
-              <h2 className="h-display">Ideas to live by.</h2>
-              <p className="idea-brandline">A collection of ideas, identities &amp; experiences.<br /><em>Wear what speaks to you.</em></p>
-            </div>
-            <p className="lede">
-              More than designs, this is a collection of ideas and experiences. Every design carries a thought, a feeling,
-              or a philosophy that means something to us. These are not just designs to wear. They are ideas to live by.
+          <header className="idea-showcase-header" data-reveal>
+            <div className="eyebrow">02 — The idea</div>
+            <h2 className="h-display idea-showcase-title">Ideas to live by.</h2>
+            <p className="idea-showcase-deck">
+              <strong>Six ideas. Different expressions of strength.</strong>
+              <em>Find the one that speaks to you.</em>
             </p>
+          </header>
+
+          <div className="idea-showcase-grid">
+            <figure className="idea-feature" data-reveal>
+              <div className="idea-feature-image">
+                <img
+                  className="idea-feature-photo"
+                  src="/images/idea-showcase/ville-community.jpg"
+                  alt="Two customers at the Gainsville collection event showing a Gainsville tee and matching apparel"
+                />
+                <div className="idea-detail-frame">
+                  <img
+                    src="/images/idea-showcase/ville-community-detail.jpg"
+                    alt="Close-up of the Gainsville logo on the blue collection tee"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <figcaption>The Ville Collection <span>/ Community</span></figcaption>
+            </figure>
+
+            <div className="idea-accordion" aria-label="Explore the six collection ideas">
+              {IDEA_CARDS.map((idea, index) => {
+                const isActive = activeIdeaId === idea.id;
+                const buttonId = `idea-trigger-${idea.id}`;
+                const panelId = `idea-panel-${idea.id}`;
+                return (
+                  <article className={`idea-accordion-item ${isActive ? 'active' : ''}`} key={idea.id}>
+                    <h3>
+                      <button
+                        className="idea-accordion-trigger"
+                        id={buttonId}
+                        type="button"
+                        aria-expanded={isActive}
+                        aria-controls={panelId}
+                        onClick={() => setActiveIdeaId(idea.id)}
+                      >
+                        <span className="idea-accordion-num">0{index + 1}</span>
+                        <span className="idea-accordion-name">{idea.name}</span>
+                        <span className="idea-accordion-icon" aria-hidden="true">{isActive ? '−' : '+'}</span>
+                      </button>
+                    </h3>
+                    <div
+                      className="idea-accordion-panel"
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      hidden={!isActive}
+                    >
+                      <h4>{idea.title}</h4>
+                      <p>{idea.copy}</p>
+                      <a className="idea-explore" href="#shop">
+                        Explore {idea.name} pieces
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="idea-grid">
-            {IDEA_CARDS.map((idea, index) => (
-              <article className="idea-card" data-reveal key={idea.id}>
-                <div className="idea-art">
-                  <img src={idea.image} alt={idea.alt} loading="lazy" />
-                </div>
-                <div className="idea-card-copy">
-                  <div className="idea-card-label">
-                    <span className="idea-num">0{index + 1}</span>
-                    <span>{idea.name}</span>
-                  </div>
-                  <h3>{idea.title}</h3>
-                  <p>{idea.copy}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <p className="idea-philosophy" data-reveal>
+            More than designs, this is a collection of ideas and experiences. Every design carries a thought, a feeling,
+            or a philosophy that means something to us. These are not just designs to wear. They are ideas to live by.
+          </p>
         </div>
       </section>
 
