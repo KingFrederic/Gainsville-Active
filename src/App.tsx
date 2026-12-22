@@ -14,37 +14,49 @@ const IDEA_CARDS = [
     id: 'originals',
     name: 'The Originals',
     title: 'Needs no further introduction.',
-    copy: 'Confidence in yourself. Pride in your identity. The freedom to be unapologetically who you are.',
+    image: '/images/idea-showcase/products/originals.jpg',
+    alt: 'The Originals brochure product group: a grey tank, black mesh jersey, purple shorts, and grey trousers',
+    copy: 'An expression of confidence in oneself, an appreciation of identity, and the freedom to be unapologetically who you are.',
   },
   {
     id: 'sins',
     name: 'Strong Is the New Sexy',
     title: 'Strength, on her terms.',
-    copy: 'A timeless celebration of strength, femininity, and a woman embracing her power—beauty beyond appearance.',
+    image: '/images/idea-showcase/products/sins.jpg',
+    alt: 'Strong Is the New Sexy brochure product group: a white tee, pink and charcoal tanks, and a navy cap',
+    copy: 'A timeless celebration of strength, femininity, and the beauty of a woman who embraces her power. Redefining beauty beyond appearance.'
   },
   {
     id: 'pain',
     name: 'Pain',
     title: 'Choose how you respond.',
-    copy: 'We cannot always choose what we experience. We can choose how we respond.',
+    image: '/images/idea-showcase/products/pain.jpg',
+    alt: 'Pain brochure product group: three black, charcoal, and navy graphic tees',
+    copy: 'Pain is inevitable, suffering may be unavoidable, but helplessness is never the answer. A reminder that while we cannot always choose what we experience, we can choose how we respond.'
   },
   {
     id: 'fys',
     name: 'Find Your Strength',
     title: 'Become useful to others.',
-    copy: 'Pursue your fullest potential—not only to grow stronger, but to carry a little more for those around you.',
+    image: '/images/idea-showcase/products/fys.jpg',
+    alt: 'Find Your Strength brochure product group: two washed-grey graphic tops',
+    copy: 'Find Your Strength is the pursuit of our fullest potential. Not merely to become stronger for ourselves, but to become more useful to those around us, and to carry a little more of the burden for others.',
   },
   {
     id: 'not-weak',
     name: 'Not Weak',
     title: 'You may simply be untrained.',
-    copy: 'What you have yet to achieve is not beyond you. You are not weak; you may simply be untrained.',
+    image: '/images/idea-showcase/products/not-weak.jpg',
+    alt: 'Not Weak brochure product group: navy, white, and black graphic tees',
+    copy: 'A reminder that we are often capable of far more than we believe. What is humanly possible is not beyond you simply because you have yet to achieve it. The law of nature is: Do the thing, and you shall have the power, but they who do not the thing have not the power. You are not weak. You may simply be untrained.',
   },
   {
     id: 'ekun',
     name: 'Ekun',
     title: 'Quiet confidence.',
-    copy: 'The tiger: a symbol of strength, power, and knowing what you are capable of. Strength need not announce itself.',
+    image: '/images/idea-showcase/products/ekun.jpg',
+    alt: 'Ekun brochure product group: black, navy, and pink tiger graphic tanks',
+    copy: 'The tiger. A symbol of strength, power, and the quiet confidence of knowing what you are capable of. A reminder that strength does not always need to announce itself.'
   },
 ];
 
@@ -54,7 +66,7 @@ export default function App() {
   const [quickView, setQuickView] = useState<Product | null>(null);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [filter, setFilter] = useState<Category | 'all'>('all');
-  const [activeIdeaId, setActiveIdeaId] = useState('pain');
+  const [activeIdeaId, setActiveIdeaId] = useState('originals');
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => { saveCart(cart); }, [cart]);
@@ -307,12 +319,19 @@ export default function App() {
                       aria-labelledby={buttonId}
                       hidden={!isActive}
                     >
-                      <h4>{idea.title}</h4>
-                      <p>{idea.copy}</p>
-                      <a className="idea-explore" href="#shop">
-                        Explore {idea.name} pieces
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-                      </a>
+                      <div className="idea-accordion-expanded">
+                        <div className="idea-accordion-copy">
+                          <h4>{idea.title}</h4>
+                          <p>{idea.copy}</p>
+                          <a className="idea-explore" href="#shop">
+                            Explore {idea.name} pieces
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+                          </a>
+                        </div>
+                        <figure className="idea-product-photo">
+                          <img src={idea.image} alt={idea.alt} loading="lazy" />
+                        </figure>
+                      </div>
                     </div>
                   </article>
                 );
