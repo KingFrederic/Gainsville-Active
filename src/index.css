@@ -476,6 +476,8 @@ section { position: relative; }
   text-transform: uppercase;
 }
 .idea-accordion-panel p { color: var(--ink-soft); font-size: 12px; line-height: 1.65; }
+.idea-copy-paragraph { display: block; }
+.idea-copy-paragraph + .idea-copy-paragraph { margin-top: 0.8em; }
 .idea-explore {
   display: inline-flex;
   align-items: center;
