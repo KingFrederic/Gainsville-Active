@@ -14,48 +14,48 @@ const IDEA_CARDS = [
     id: 'originals',
     name: 'The Originals',
     title: 'Needs no further introduction.',
-    image: '/images/idea-showcase/products/originals.jpg',
-    alt: 'The Originals brochure product group: a grey tank, black mesh jersey, purple shorts, and grey trousers',
+    image: '/products/archtee-black-updated.jpg',
+    alt: 'Black Gainsville Originals tee with the arch logo, shown from the front',
     copy: 'An expression of confidence in oneself, an appreciation of identity, and the freedom to be unapologetically who you are.',
   },
   {
     id: 'sins',
     name: 'Strong Is the New Sexy',
     title: 'Strength, on her terms.',
-    image: '/images/idea-showcase/products/sins.jpg',
-    alt: 'Strong Is the New Sexy brochure product group: a white tee, pink and charcoal tanks, and a navy cap',
+    image: '/products/catalog-sins-tee-pink.jpg',
+    alt: 'Single pink Strong Is the New Sexy tee shown from the front',
     copy: 'A timeless celebration of strength, femininity, and the beauty of a woman who embraces her power. Redefining beauty beyond appearance.'
   },
   {
     id: 'pain',
     name: 'Pain',
     title: 'Choose how you respond.',
-    image: '/images/idea-showcase/products/pain.jpg',
-    alt: 'Pain brochure product group: three black, charcoal, and navy graphic tees',
+    image: '/products/zeal-black-front.jpg',
+    alt: 'Single black Pain collection tee with a white chest graphic, shown from the front',
     copy: 'Pain is inevitable, suffering may be unavoidable, but helplessness is never the answer. A reminder that while we cannot always choose what we experience, we can choose how we respond.'
   },
   {
     id: 'fys',
     name: 'Find Your Strength',
     title: 'Become useful to others.',
-    image: '/images/idea-showcase/products/fys.jpg',
-    alt: 'Find Your Strength brochure product group: two washed-grey graphic tops',
-    copy: 'Find Your Strength is the pursuit of our fullest potential. Not merely to become stronger for ourselves, but to become more useful to those around us, and to carry a little more of the burden for others.',
+    image: '/products/catalog-sf-armcut-fys-front.jpg',
+    alt: 'Single grey Find Your Strength arm-cut sleeveless top shown from the front',
+    copy: 'The pursuit of our fullest potential. Not merely to become stronger for ourselves, but to become more useful to those around us, and to carry a little more of the burden for others.',
   },
   {
     id: 'not-weak',
     name: 'Not Weak',
     title: 'You may simply be untrained.',
-    image: '/images/idea-showcase/products/not-weak.jpg',
-    alt: 'Not Weak brochure product group: navy, white, and black graphic tees',
-    copy: 'A reminder that we are often capable of far more than we believe. What is humanly possible is not beyond you simply because you have yet to achieve it. The law of nature is: Do the thing, and you shall have the power, but they who do not the thing have not the power. You are not weak. You may simply be untrained.',
+    image: '/products/untrained-white-red-front.jpg',
+    alt: 'Single white Not Weak tee with a red chest badge, shown from the front',
+    copy: 'A reminder that we are often capable of far more than we believe. What is humanly possible is not beyond you simply because you have yet to achieve it.\n\nThe law of nature is: Do the thing, and you shall have the power, but they who do not the thing have not the power.\n\nYou are not weak. You may simply be untrained.',
   },
   {
     id: 'ekun',
     name: 'Ekun',
     title: 'Quiet confidence.',
-    image: '/images/idea-showcase/products/ekun.jpg',
-    alt: 'Ekun brochure product group: black, navy, and pink tiger graphic tanks',
+    image: '/products/twin-tiger-navy.jpg',
+    alt: 'Single navy Ekun tiger tank shown from the back with twin tiger graphics',
     copy: 'The tiger. A symbol of strength, power, and the quiet confidence of knowing what you are capable of. A reminder that strength does not always need to announce itself.'
   },
 ];
@@ -322,7 +322,7 @@ export default function App() {
                       <div className="idea-accordion-expanded">
                         <div className="idea-accordion-copy">
                           <h4>{idea.title}</h4>
-                          <p>{idea.copy}</p>
+                          <p>{idea.copy.split('\n\n').map((paragraph, paragraphIndex) => <span className="idea-copy-paragraph" key={paragraphIndex}>{paragraph}</span>)}</p>
                           <a className="idea-explore" href="#shop">
                             Explore {idea.name} pieces
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
