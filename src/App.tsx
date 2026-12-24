@@ -267,7 +267,7 @@ export default function App() {
 
       {/* ── COMMUNITY / COLLECTION PROMO ──────────────── */}
       <section className="community-promo" id="community" aria-label="The Gainsville community">
-        <img src="/images/community.jpg" alt="Gainsville community athletes together outdoors at golden hour" loading="lazy" />
+        <img src="/images/community.jpg" alt="Two athletes wearing Gainsville hoodies against a dark studio backdrop" loading="lazy" />
         <div className="community-promo-shade" aria-hidden="true" />
         <div className="community-promo-content">
           <div className="eyebrow">The Ville Collection</div>
