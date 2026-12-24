@@ -313,7 +313,7 @@ const catalogue: Spec[] = [
     id: 'gainsville-athletic-club-hat',
     name: 'Gainsville Athletic Club Hat',
     category: 'caps',
-    price: 32000,
+    price: 32500,
     description: 'The Athletic Club cap with a curved brim and embroidered Gainsville club crest.',
     fit: 'One size — adjustable',
     fabric: 'Cotton twill',
