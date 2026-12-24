@@ -48,6 +48,7 @@ const WHITE = { hex: '#F1EEE7' };
 const CREAM = { hex: '#E9DFC4' };
 const NAVY = { hex: '#2C3247' };
 const GREEN = { hex: '#3E5B45' };
+const OLIVE = { hex: '#565B3D' };
 const PINK = { hex: '#E8A9A5' };
 const HOT_PINK = { hex: '#E93D86' };
 const PURPLE = { hex: '#6A5B7E' };
@@ -303,10 +304,11 @@ const catalogue: Spec[] = [
     fabric: 'Cotton twill',
     sizes: ONE_SIZE,
     variants: [
-      v('cream', 'Cream', CREAM, '/products/cap-cream-text.jpg'),
-      v('grey', 'Grey', GREY, '/products/sins-hat-grey-2026.jpg'),
-      v('navy', 'Navy', NAVY, '/products/sins-hat-navy-2026.jpg'),
       v('black', 'Black', BLACK, '/products/cap-black-text.jpg'),
+      v('navy', 'Navy', NAVY, '/products/sins-hat-navy-2026.jpg'),
+      v('light-grey', 'Light Grey', LIGHT_GREY, '/products/sins-hat-grey-2026.jpg'),
+      v('olive', 'Olive', OLIVE, '/products/sins-hat-olive.jpg'),
+      v('charcoal', 'Charcoal', CHARCOAL, '/products/sins-hat-charcoal.jpg'),
     ],
   },
   {
