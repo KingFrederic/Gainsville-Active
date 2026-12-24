@@ -371,13 +371,6 @@ export default function App() {
                   src="/images/idea-showcase/ville-community.jpg"
                   alt="A customer browsing Gainsville clothing at an outdoor apparel rack"
                 />
-                <div className="idea-detail-frame">
-                  <img
-                    src="/images/idea-showcase/ville-community-detail.jpg"
-                    alt="Close-up of the Gainsville logo on the blue collection tee"
-                    loading="lazy"
-                  />
-                </div>
               </div>
               <figcaption>The Ville Collection <span>/ Community</span></figcaption>
             </figure>
