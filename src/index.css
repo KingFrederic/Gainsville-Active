@@ -708,7 +708,7 @@ select.field { appearance: none; }
   inset: 0;
   background:
     linear-gradient(90deg, rgba(5, 6, 5, 0.88) 0%, rgba(5, 6, 5, 0.68) 54%, rgba(5, 6, 5, 0.42) 100%),
-    url('/images/gainsville-community-footer.jpg') center 22% / cover no-repeat;
+    url('/images/gainsville-community-footer.jpg') center 28% / cover no-repeat;
   pointer-events: none;
 }
 .footer > .container { position: relative; z-index: 1; }
