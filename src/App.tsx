@@ -221,7 +221,7 @@ export default function App() {
 
       {/* ── VILLE COLLECTION HERO ─────────────────────── */}
       <section className="ville-hero" id="top" aria-label="Introducing The Ville Collection">
-        <img className="ville-hero-photo" src="/images/ville-collection-caps.png" alt="Three Gainsville Athletic Club caps in forest green, burgundy, and navy displayed on a wooden chair in warm light" />
+        <img className="ville-hero-photo" src="/images/ville-collection-caps.jpg" alt="Gainsville embroidered caps in charcoal, rust, forest green, burgundy, and navy arranged along a wooden shelf" />
         <div className="ville-hero-shade" aria-hidden="true" />
         <div className="ville-hero-copy">
           <div className="ville-kicker"><span>Introducing</span><i /></div>
