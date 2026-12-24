@@ -369,7 +369,7 @@ export default function App() {
                 <img
                   className="idea-feature-photo"
                   src="/images/idea-showcase/ville-community.jpg"
-                  alt="Two customers at the Gainsville collection event showing a Gainsville tee and matching apparel"
+                  alt="A customer browsing Gainsville clothing at an outdoor apparel rack"
                 />
                 <div className="idea-detail-frame">
                   <img
