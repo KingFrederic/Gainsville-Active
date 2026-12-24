@@ -217,7 +217,7 @@ export default function App() {
         <div className="community-promo-shade" aria-hidden="true" />
         <div className="community-promo-content">
           <div className="eyebrow">The Ville Collection</div>
-          <h2>Dress the<br /><em>lifestyle.</em></h2>
+          <h2>Wear what<br /><em>speaks to you.</em></h2>
           <p>Different ways to move. One way to live. <span>#GainsvilleInMotion</span></p>
           <a className="community-promo-cta" href="#shop">
             Explore The Collection
