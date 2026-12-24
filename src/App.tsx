@@ -9,6 +9,31 @@ import CartDrawer from './components/CartDrawer';
 
 const MARQUEE = ['FIND YOUR STRENGTH', 'GYM', 'COURT', 'STREETS', 'EVERYWHERE', 'FROM TRAINING TO EVERYTHING AFTER'];
 
+const PRODUCT_DISPLAY_GROUPS = [
+  // Male Shirt
+  ['gainsville-original-tee', 'gainsville-nw-tee', 'athletic-club-net-tee', 'gainsville-sleeveless-tee', 'pain-tee'],
+  // Female Shirt
+  ['gainsville-original-female-tee', 'sins-tee'],
+  // Male Tank
+  ['gainsville-original-tank', 'twin-tiger-tank', 'fys-arm-cut-sleeveless', 'sf-arm-cut-sleeveless'],
+  // Female Tank
+  ['sins-tank-top'],
+  // Male Shorts
+  ['gainsville-original-jogger-shorts'],
+  // Female Shorts
+  ['gainsville-original-female-shorts'],
+  // Joggers
+  ['barrel-joggers', 'gainsville-original-retro-joggers'],
+  // Hats
+  ['gainsville-original-hat', 'sins-hat', 'gainsville-athletic-club-hat'],
+  // Socks
+  ['fys-socks'],
+] as const;
+
+const PRODUCT_DISPLAY_RANK = new Map<string, number>(
+  PRODUCT_DISPLAY_GROUPS.flatMap((group, rank) => group.map((id) => [id, rank] as [string, number]))
+);
+
 function colorDistanceSquared(first: string, second: string) {
   const rgb = (hex: string) => hex.match(/[\da-f]{2}/gi)?.map((part) => parseInt(part, 16)) ?? [0, 0, 0];
   const [r1, g1, b1] = rgb(first);
@@ -61,6 +86,18 @@ function orderProductsForColorVariety(products: Product[]) {
   });
 
   return bestOrder;
+}
+
+function orderProductsByType(products: Product[]) {
+  const groups = new Map<number, Product[]>();
+  products.forEach((product) => {
+    const rank = PRODUCT_DISPLAY_RANK.get(product.id) ?? PRODUCT_DISPLAY_GROUPS.length;
+    groups.set(rank, [...(groups.get(rank) ?? []), product]);
+  });
+
+  return Array.from(groups.entries())
+    .sort(([firstRank], [secondRank]) => firstRank - secondRank)
+    .flatMap(([, group]) => orderProductsForColorVariety(group));
 }
 
 const IDEA_CARDS = [
@@ -182,7 +219,7 @@ export default function App() {
   }, []);
 
   const visible = useMemo(
-    () => orderProductsForColorVariety(filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter)),
+    () => orderProductsByType(filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter)),
     [filter]
   );
   const count = cartCount(cart);
@@ -228,11 +265,10 @@ export default function App() {
           <h1 className="ville-title" aria-label="The Ville Collection">
             <span>The</span><span className="ville-word">Ville</span><span className="collection-word">Collection</span>
           </h1>
-          <div className="ville-motto">Find your strength <i /></div>
+          <div className="ville-motto">Wear what speaks to you <i /></div>
           <p className="ville-deck">
-            More than just a design, The Ville Collection is a collection of ideas and experiences. Every design carries
-            a thought, a feeling, or a philosophy that means something to us. These are not just designs to wear — they
-            are ideas to live by.
+            Every piece carries a thought. A philosophy. A statement. Some celebrate identity, others challenge
+            convention, and some serve as reminders of what we’re capable of.
           </p>
           <a className="ville-cta" href="#shop">
             Shop The Ville Collection
@@ -272,7 +308,7 @@ export default function App() {
         <div className="community-promo-content">
           <div className="eyebrow">The Ville Collection</div>
           <h2>Wear what<br /><em>speaks to you.</em></h2>
-          <p>Different ways to move. One way to live. <span>#GainsvilleInMotion</span></p>
+          <p>Created in Lagos. Inspired by life. Made to be lived in.<span>EST. 2022</span></p>
           <a className="community-promo-cta" href="#shop">
             Explore The Collection
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
@@ -289,8 +325,8 @@ export default function App() {
               <h2 className="h-display">The Ville Collection</h2>
             </div>
             <p data-reveal>
-              One tee, three ways. Every colourway and every print from the lookbook — heavyweight cotton,
-              washed tanks, barrel joggers and caps. Pick your size, then <b>check out on WhatsApp</b>.
+              An evolving collection of ideas, identities and expressions. Each piece carries a meaning. Each design
+              tells a story. Find what speaks to you.
             </p>
           </div>
 
@@ -454,18 +490,23 @@ export default function App() {
               </p>
             </div>
             <div>
-              <h5>Shop</h5>
+              <h5>Explore</h5>
               <ul>
                 <li><a href="#shop">The Ville Collection</a></li>
                 <li><a href="#shop">Tees</a></li>
                 <li><a href="#shop">Tanks</a></li>
                 <li><a href="#shop">Bottoms</a></li>
-                <li><a href="#shop">Caps &amp; Socks</a></li>
-                <li><button onClick={() => setSizeGuideOpen(true)} style={{ color: 'var(--ink-soft)', fontSize: 11.5, padding: 0 }}>Size Guide</button></li>
               </ul>
+              <div className="footer-subgroup">
+                <h5>Caps and Accessories</h5>
+                <ul>
+                  <li><a href="#shop">Caps &amp; Socks</a></li>
+                  <li><button onClick={() => setSizeGuideOpen(true)} style={{ color: 'var(--ink-soft)', fontSize: 11.5, padding: 0 }}>Size Guide</button></li>
+                </ul>
+              </div>
             </div>
             <div>
-              <h5>Help</h5>
+              <h5>Information</h5>
               <ul>
                 <li><a href="#order">How to Order</a></li>
                 <li><a href="#order">Delivery &amp; Payment</a></li>
@@ -474,7 +515,7 @@ export default function App() {
               </ul>
             </div>
             <div>
-              <h5>Talk to us</h5>
+              <h5>G Connect</h5>
               <ul>
                 <li><a className="footer-wa" href={waHello} target="_blank" rel="noreferrer">0708 660 5413 — WhatsApp</a></li>
                 <li><span style={{ color: 'var(--stone)', fontSize: 11.5 }}>Nationwide delivery · Lagos same/next-day</span></li>
