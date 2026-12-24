@@ -176,8 +176,9 @@ export default function App() {
           </h1>
           <div className="ville-motto">Find your strength <i /></div>
           <p className="ville-deck">
-            A new chapter for Gainsville. The Ville Collection is a celebration of everyday strength — in how you move,
-            how you dress, and how you show up in the world.
+            More than just a design, The Ville Collection is a collection of ideas and experiences. Every design carries
+            a thought, a feeling, or a philosophy that means something to us. These are not just designs to wear — they
+            are ideas to live by.
           </p>
           <a className="ville-cta" href="#shop">
             Shop The Ville Collection
@@ -189,15 +190,15 @@ export default function App() {
       <section className="benefit-strip" aria-label="The Ville Collection values">
         <div className="benefit-item">
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="m16 3 3.6 8.1 8.8.8-6.7 5.8 2 8.6-7.7-4.5-7.7 4.5 2-8.6-6.7-5.8 8.8-.8L16 3Z" /></svg>
-          <span>Timeless<br />designs</span>
+          <span>Athleisure</span>
         </div>
         <div className="benefit-item">
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="16" cy="16" r="12" /><path d="M4 16h24M16 4c3.2 3.3 4.8 7.3 4.8 12S19.2 24.7 16 28c-3.2-3.3-4.8-7.3-4.8-12S12.8 7.3 16 4Z" /></svg>
-          <span>Premium<br />quality</span>
+          <span>Lifestyle</span>
         </div>
         <div className="benefit-item">
           <svg viewBox="0 0 36 32" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M18 16c-4.2-6.5-7-8.5-10-8.5a6.5 6.5 0 0 0 0 13c3 0 5.8-2 10-8.5Zm0 0c4.2 6.5 7 8.5 10 8.5a6.5 6.5 0 0 0 0-13c-3 0-5.8 2-10 8.5Z" /></svg>
-          <span>More than<br />a gym brand</span>
+          <span>Community</span>
         </div>
       </section>
 
