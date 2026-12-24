@@ -9,6 +9,60 @@ import CartDrawer from './components/CartDrawer';
 
 const MARQUEE = ['FIND YOUR STRENGTH', 'GYM', 'COURT', 'STREETS', 'EVERYWHERE', 'FROM TRAINING TO EVERYTHING AFTER'];
 
+function colorDistanceSquared(first: string, second: string) {
+  const rgb = (hex: string) => hex.match(/[\da-f]{2}/gi)?.map((part) => parseInt(part, 16)) ?? [0, 0, 0];
+  const [r1, g1, b1] = rgb(first);
+  const [r2, g2, b2] = rgb(second);
+  return (r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2;
+}
+
+function orderProductsForColorVariety(products: Product[]) {
+  if (products.length < 3) return products;
+
+  const minColorDistanceSquared = 60 ** 2;
+  let bestOrder = products;
+  let bestSimilarPairs = Number.POSITIVE_INFINITY;
+  let bestTotalDistance = Number.NEGATIVE_INFINITY;
+
+  // Try each possible first card, then greedily choose the most contrasting
+  // default color. This spreads similar colorways through the product grid.
+  products.forEach((firstProduct) => {
+    const remaining = products.filter((product) => product !== firstProduct);
+    const ordered = [firstProduct];
+
+    while (remaining.length) {
+      const previousColor = ordered[ordered.length - 1].variants[0].hex;
+      let bestIndex = 0;
+      let farthestDistance = -1;
+
+      remaining.forEach((product, index) => {
+        const distance = colorDistanceSquared(previousColor, product.variants[0].hex);
+        if (distance > farthestDistance) {
+          farthestDistance = distance;
+          bestIndex = index;
+        }
+      });
+      ordered.push(remaining.splice(bestIndex, 1)[0]);
+    }
+
+    let similarPairs = 0;
+    let totalDistance = 0;
+    for (let index = 1; index < ordered.length; index += 1) {
+      const distance = colorDistanceSquared(ordered[index - 1].variants[0].hex, ordered[index].variants[0].hex);
+      if (distance < minColorDistanceSquared) similarPairs += 1;
+      totalDistance += distance;
+    }
+
+    if (similarPairs < bestSimilarPairs || (similarPairs === bestSimilarPairs && totalDistance > bestTotalDistance)) {
+      bestOrder = ordered;
+      bestSimilarPairs = similarPairs;
+      bestTotalDistance = totalDistance;
+    }
+  });
+
+  return bestOrder;
+}
+
 const IDEA_CARDS = [
   {
     id: 'originals',
@@ -128,7 +182,7 @@ export default function App() {
   }, []);
 
   const visible = useMemo(
-    () => (filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter)),
+    () => orderProductsForColorVariety(filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter)),
     [filter]
   );
   const count = cartCount(cart);
@@ -430,7 +484,7 @@ export default function App() {
           </div>
           <div className="footer-watermark" aria-hidden="true">GAINSVILLE</div>
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} Gainsville Active Wear</span>
+            <span>Gainsville Athleisure 2022</span>
             <span>EST. 2022 — Lagos, Nigeria</span>
             <span>Find Your Strength</span>
           </div>
