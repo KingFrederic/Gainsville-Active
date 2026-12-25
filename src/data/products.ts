@@ -230,6 +230,7 @@ const catalogue: Spec[] = [
     fabric: 'Washed cotton jersey',
     variants: [
       v('tan', 'Washed Tan', TAN, '/products/tank-tan.jpg'),
+      v('grey', 'Washed Grey', GREY, '/products/tank-grey.jpg'),
       v('navy', 'Washed Navy', NAVY, '/products/tank-navy.jpg'),
       v('charcoal', 'Washed Charcoal', CHARCOAL, '/products/tank-charcoal.jpg'),
       v('burgundy', 'Washed Burgundy', BURGUNDY, '/products/tank-burgundy.jpg'),
