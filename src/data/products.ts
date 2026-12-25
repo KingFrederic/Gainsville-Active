@@ -309,6 +309,7 @@ const catalogue: Spec[] = [
       v('light-grey', 'Light Grey', LIGHT_GREY, '/products/sins-hat-grey-2026.jpg'),
       v('olive', 'Olive', OLIVE, '/products/sins-hat-olive.jpg'),
       v('charcoal', 'Charcoal', CHARCOAL, '/products/sins-hat-charcoal.jpg'),
+      v('cream', 'Cream', CREAM, '/products/sins-hat-cream.jpg'),
     ],
   },
   {
