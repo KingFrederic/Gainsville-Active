@@ -215,9 +215,9 @@ const catalogue: Spec[] = [
     fit: 'Relaxed athletic fit',
     fabric: 'Cotton jersey',
     variants: [
-      v('silver', 'Silver', LIGHT_GREY, '/products/sleeveless-silver.jpg'),
-      v('charcoal', 'Charcoal', CHARCOAL, '/products/sleeveless-charcoal.jpg'),
-      v('black', 'Black', BLACK, '/products/sleeveless-black.jpg'),
+      v('silver', 'Silver', LIGHT_GREY, '/products/sleeveless-silver.jpg', '/products/sleeveless-silver-back.jpg'),
+      v('charcoal', 'Charcoal', CHARCOAL, '/products/sleeveless-charcoal.jpg', '/products/sleeveless-charcoal-back.jpg'),
+      v('black', 'Black', BLACK, '/products/sleeveless-black.jpg', '/products/sleeveless-black-back.jpg'),
     ],
   },
   {
