@@ -173,7 +173,7 @@ const catalogue: Spec[] = [
     description: 'The original Gainsville arch tee in heavyweight cotton.',
     fit: 'Relaxed athletic fit',
     fabric: 'Heavyweight cotton jersey',
-    variants: [v('black', 'Black', BLACK, '/products/archtee-black-updated.jpg')],
+    variants: [v('black', 'Black', BLACK, '/products/archtee-black-updated.jpg', '/products/archtee-black-back.jpg')],
   },
   {
     id: 'gainsville-nw-tee',
