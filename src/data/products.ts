@@ -244,11 +244,11 @@ const catalogue: Spec[] = [
     fit: 'Arm-cut athletic fit',
     fabric: 'Washed cotton jersey',
     variants: [
-      v('grey', 'Washed Grey', GREY, '/products/fys-grey-front.jpg', '/products/fys-grey-back.jpg'),
-      v('tan', 'Washed Tan', TAN, '/products/twin-tiger-tan.jpg'),
-      v('charcoal', 'Washed Charcoal', CHARCOAL, '/products/twin-tiger-charcoal.jpg'),
-      v('burgundy', 'Washed Burgundy', BURGUNDY, '/products/twin-tiger-burgundy.jpg'),
-      v('navy', 'Washed Navy', NAVY, '/products/twin-tiger-navy.jpg'),
+      v('grey', 'Washed Grey', GREY, '/products/twin-tiger-grey-front.jpg', '/products/twin-tiger-grey-back.jpg'),
+      v('tan', 'Washed Tan', TAN, '/products/twin-tiger-tan-front.jpg', '/products/twin-tiger-tan-back.jpg'),
+      v('charcoal', 'Washed Charcoal', CHARCOAL, '/products/twin-tiger-charcoal-front.jpg', '/products/twin-tiger-charcoal-back.jpg'),
+      v('burgundy', 'Washed Burgundy', BURGUNDY, '/products/twin-tiger-burgundy-front.jpg', '/products/twin-tiger-burgundy-back.jpg'),
+      v('navy', 'Washed Navy', NAVY, '/products/twin-tiger-navy-front.jpg', '/products/twin-tiger-navy-back.jpg'),
     ],
   },
   {
