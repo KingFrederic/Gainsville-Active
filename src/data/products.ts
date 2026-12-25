@@ -204,7 +204,7 @@ const catalogue: Spec[] = [
     fit: 'Boxy athletic fit',
     fabric: 'Breathable mesh polyester',
     badge: 'NEW',
-    variants: [v('black', 'Black', BLACK, '/products/mesh-jersey-back.jpg', '/products/mesh-jersey-front.jpg')],
+    variants: [v('black', 'Black', BLACK, '/products/mesh-jersey-front.jpg', '/products/mesh-jersey-back.jpg')],
   },
   {
     id: 'gainsville-sleeveless-tee',
