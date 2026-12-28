@@ -158,11 +158,11 @@ const catalogue: Spec[] = [
     fit: 'Relaxed athletic fit',
     fabric: 'Washed cotton jersey',
     variants: [
-      v('purple', 'Washed Purple', PURPLE, '/products/ruche-purple.jpg'),
-      v('pink', 'Dusty Pink', PINK, '/products/ruche-pink.jpg'),
-      v('sage', 'Washed Sage', SAGE, '/products/ruche-sage.jpg'),
-      v('cream', 'Cream', CREAM, '/products/catalog-sins-tank-cream-front.jpg'),
-      v('black', 'Washed Black', BLACK, '/products/ruche-black.jpg'),
+      v('purple', 'Washed Purple', PURPLE, '/products/ruche-purple.jpg', '/products/ruche-purple-back.jpg'),
+      v('pink', 'Dusty Pink', PINK, '/products/ruche-pink.jpg', '/products/ruche-pink-back.jpg'),
+      v('sage', 'Washed Sage', SAGE, '/products/ruche-sage.jpg', '/products/ruche-sage-back.jpg'),
+      v('cream', 'Cream', CREAM, '/products/catalog-sins-tank-cream-front.jpg', '/products/catalog-sins-tank-cream-back.jpg'),
+      v('black', 'Washed Black', BLACK, '/products/ruche-black.jpg', '/products/ruche-black-back.jpg'),
     ],
   },
   {
