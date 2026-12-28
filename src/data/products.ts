@@ -292,6 +292,7 @@ const catalogue: Spec[] = [
       v('cream', 'Cream', CREAM, '/products/cap-cream-logo.jpg'),
       v('grey', 'Grey', GREY, '/products/logotype-hat-grey-2026.jpg'),
       v('navy', 'Navy', NAVY, '/products/logotype-hat-navy-2026.jpg'),
+      v('olive', 'Olive', OLIVE, '/products/logotype-hat-olive-2026.jpg'),
       v('black', 'Black', BLACK, '/products/cap-black-logo.jpg'),
     ],
   },
